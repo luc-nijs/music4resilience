@@ -2,18 +2,32 @@
 import '../styles/site.css';
 import { nav } from '../data/nav.js';
 import { LANGS, LANG_NAMES, href, ui } from '../i18n.js';
+import { pageDescriptions } from '../data/descriptions.js';
 
 // path is the page's English address (/project); lang says which copy this is.
 interface Props { title: string; description?: string; path: string; lang?: string; noindex?: boolean }
 const { title, path, lang = 'en', noindex = false } = Astro.props;
 const t = ui[lang];
-const description = Astro.props.description ?? t.description;
+const description = Astro.props.description ?? pageDescriptions[path]?.[lang] ?? t.description;
 
 const site = Astro.site ?? 'https://www.music4resilience.lu';
 const urlOf = (l) => { const h = href(l, path); return new URL(h === '/' ? '/' : `${h}/`, site).href; };
 const canonical = urlOf(lang);
 const fullTitle = path === '/' ? t.homeTitle : `${title} | Music4Resilience`;
 const ogLocale = { en: 'en_GB', fr: 'fr_LU', de: 'de_LU' };
+const ogImage = new URL('/images/og-music4resilience.jpg', site).href;
+
+// Structured data for search engines, on the home page of each language.
+const siteData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Music4Resilience',
+  url: canonical,
+  inLanguage: lang,
+  description,
+  publisher: { '@type': 'CollegeOrUniversity', name: 'University of Luxembourg', url: 'https://www.uni.lu/' },
+  funder: { '@type': 'Organization', name: 'André Losch Fondation' },
+};
 ---
 <!doctype html>
 <html lang={lang}>
@@ -33,6 +47,12 @@ const ogLocale = { en: 'en_GB', fr: 'fr_LU', de: 'de_LU' };
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Music4Resilience: Building Resilience through Music in Youth Work" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {path === '/' && !noindex && <script type="application/ld+json" set:html={JSON.stringify(siteData).replace(/</g, '\\u003c')} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,700;0,6..12,800;1,6..12,300&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />

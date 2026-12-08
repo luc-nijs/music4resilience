@@ -1,5 +1,5 @@
 // The workshops and online-course modules. Each one gets its own page at
-// /resources/<section>/<slug> (and /fr/…, /de/…). The slug stays the same in every language.
+// /workshops/<slug> or /resources/online-course/<slug> (and /fr/…, /de/…). The slug stays the same in every language.
 import { pick } from '../i18n.js';
 
 const workshopTexts = [

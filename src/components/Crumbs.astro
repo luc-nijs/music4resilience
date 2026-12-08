@@ -1,9 +1,11 @@
 ---
-// "Resources › Workshops › Workshop 1" trail at the top of a subpage. The last item is the current page.
+// "Resources › Online course › Module 1" or "Workshops › Workshop 1" trail at the top of a subpage.
+// The last item is the current page. root is the English address of the top page put in front
+// (/resources by default); with root={null} the trail starts with the first item given.
 import { href, ui } from '../i18n.js';
-interface Props { trail: { label: string; href?: string }[]; lang?: string }
-const { trail, lang = 'en' } = Astro.props;
-const all = [{ label: ui[lang].nav['/resources'], href: href(lang, '/resources') }, ...trail];
+interface Props { trail: { label: string; href?: string }[]; lang?: string; root?: string | null }
+const { trail, lang = 'en', root = '/resources' } = Astro.props;
+const all = root ? [{ label: ui[lang].nav[root], href: href(lang, root) }, ...trail] : trail;
 ---
 <p class="crumbs">
   {all.map((c, i) => (

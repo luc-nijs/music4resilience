@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Blocks from '../../../components/Blocks.astro';
+import { workshops } from '../../../data/resources.js';
+import { langPaths, href, pick } from '../../../i18n.js';
+
+export function getStaticPaths() { return langPaths(); }
+const { lang } = Astro.props;
+const t = pick(lang, {
+  en: {
+    title: 'Workshops',
+    intro: 'Four in-person workshops, <b>January to April 2027</b>. Each includes an introduction, a detailed programme outline, guidelines for implementation (group size, timing, roles, ethics, logistics), and tools for evaluation and self-reflection.',
+  },
+  fr: {
+    title: 'Ateliers',
+    intro: 'Quatre ateliers en présentiel, <b>de janvier à avril 2027</b>. Chacun comprend une introduction, un programme détaillé, des lignes directrices pour la mise en œuvre (taille du groupe, durée, rôles, éthique, logistique) et des outils d’évaluation et d’autoréflexion.',
+  },
+  de: {
+    title: 'Workshops',
+    intro: 'Vier Präsenzworkshops, <b>Januar bis April 2027</b>. Jeder umfasst eine Einführung, einen ausführlichen Programmablauf, Leitlinien für die Umsetzung (Gruppengröße, Zeitplan, Rollen, Ethik, Logistik) sowie Werkzeuge für Evaluation und Selbstreflexion.',
+  },
+});
+const items = workshops(lang).map((x) => ({ ...x, href: href(lang, `/workshops/${x.slug}`) }));
+---
+<Base title={t.title} path="/workshops" lang={lang}>
+  <section class="resources">
+    <div class="wrap">
+      <h2 class="title">{t.title}</h2>
+      <p class="intro" set:html={t.intro} />
+      <Blocks items={items} lang={lang} />
+    </div>
+  </section>
+</Base>
