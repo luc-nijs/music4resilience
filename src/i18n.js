@@ -35,7 +35,7 @@ export const ui = {
   },
   fr: {
     homeTitle: 'Music4Resilience | musique & travail de jeunesse',
-    description: 'Music4Resilience : des laboratoires musicaux communautaires qui forment et outillent les professionnels de la jeunesse au Luxembourg pour accompagner les jeunes vulnérables par la musique. Un projet de l’Université du Luxembourg soutenu par l’André Losch Fondation.',
+    description: 'Music4Resilience : des laboratoires musicaux communautaires qui forment et outillent les professionnel·les de la jeunesse au Luxembourg pour accompagner les jeunes vulnérables par la musique. Un projet de l’Université du Luxembourg soutenu par l’André Losch Fondation.',
     tagline: 'Renforcer la <em>résilience</em> par la <em>musique</em> dans le travail de jeunesse',
     menu: 'Menu',
     language: 'Langue',

@@ -1,13 +1,14 @@
 // The workshops and online-course modules. Each one gets its own page at
 // /workshops/<slug> or /resources/online-course/<slug> (and /fr/…, /de/…). The slug stays the same in every language.
+// An optional body (plain text) fills the page below the intro; without one the page says content is coming soon.
 import { pick } from '../i18n.js';
 
 const workshopTexts = [
   {
     slug: 'workshop-1', num: '1',
-    en: { title: 'Workshop 1: Music and Movement', text: 'Emotion awareness, labelling and regulation.' },
-    fr: { title: 'Atelier 1 : Musique et mouvement', text: 'Prise de conscience, identification et régulation des émotions.' },
-    de: { title: 'Workshop 1: Musik und Bewegung', text: 'Emotionen wahrnehmen, benennen und regulieren.' },
+    en: { title: 'Workshop 1: Inclusive Music Making', text: 'Planning and problem-solving.' },
+    fr: { title: 'Atelier 1 : Faire de la musique de manière inclusive', text: 'Planification et résolution de problèmes.' },
+    de: { title: 'Workshop 1: Inklusives Musizieren', text: 'Planen und Probleme lösen.' },
   },
   {
     slug: 'workshop-2', num: '2',
@@ -17,15 +18,18 @@ const workshopTexts = [
   },
   {
     slug: 'workshop-3', num: '3',
-    en: { title: 'Workshop 3: Inclusive Music Making', text: 'Planning and problem-solving.' },
-    fr: { title: 'Atelier 3 : Faire de la musique de manière inclusive', text: 'Planification et résolution de problèmes.' },
-    de: { title: 'Workshop 3: Inklusives Musizieren', text: 'Planen und Probleme lösen.' },
+    en: { title: 'Workshop 3: Music, Technology and Disability', text: 'Creativity and collaboration with accessible music technologies.' },
+    fr: { title: 'Atelier 3 : Musique, technologie et handicap', text: 'Créativité et collaboration grâce à des technologies musicales accessibles.' },
+    de: { title: 'Workshop 3: Musik, Technologie und Behinderung', text: 'Kreativität und Zusammenarbeit mit barrierefreien Musiktechnologien.' },
   },
   {
     slug: 'workshop-4', num: '4',
-    en: { title: 'Workshop 4: Music, Technology and Disability', text: 'Creativity and collaboration with accessible music technologies.' },
-    fr: { title: 'Atelier 4 : Musique, technologie et handicap', text: 'Créativité et collaboration grâce à des technologies musicales accessibles.' },
-    de: { title: 'Workshop 4: Musik, Technologie und Behinderung', text: 'Kreativität und Zusammenarbeit mit barrierefreien Musiktechnologien.' },
+    en: { title: 'Workshop 4: Music and Movement', text: 'Emotion awareness, labelling and regulation.',
+      body: "Think of a young person who can't find the words for what they feel. Often their body is already showing it: in tense shoulders, restless feet, the way they walk into the room. This workshop starts there. Over three hands-on hours, you'll explore how moving to music can help young people notice what they feel, name it, and find their way back to calm or to energy. You'll try the activities yourself: falling into a shared beat, moving to music that participants bring from home, turning a feeling into a gesture or a sound. Research suggests that moving together in time builds trust and a sense of belonging, and that getting in step with the music gives a feeling of being in control (Nijs & Nicolaou, 2021). No musical or dance experience is needed. You'll leave with ready-to-use activities for your own groups, and perhaps a moment to breathe for yourself." },
+    fr: { title: 'Atelier 4 : Musique et mouvement', text: 'Prise de conscience, identification et régulation des émotions.',
+      body: "Pensez à une jeune personne qui ne trouve pas les mots pour dire ce qu'elle ressent. Souvent, son corps le montre déjà : des épaules crispées, des pieds qui ne tiennent pas en place, sa façon d'entrer dans la pièce. Cet atelier part de là. Pendant trois heures de pratique, vous découvrirez comment bouger en musique peut aider les jeunes à percevoir leurs émotions, à les nommer, et à retrouver le calme ou l'énergie. Vous essaierez vous-même les activités : se caler ensemble sur une pulsation commune, bouger sur la musique que chaque membre du groupe apporte de chez soi, transformer une émotion en geste ou en son. La recherche suggère que bouger ensemble en rythme renforce la confiance et le sentiment d'appartenance, et que se mettre au diapason de la musique donne un sentiment de maîtrise (Nijs & Nicolaou, 2021). Aucune expérience en musique ou en danse n'est nécessaire. Vous repartirez avec des activités prêtes à l'emploi pour vos groupes, et peut-être un moment pour souffler, vous aussi." },
+    de: { title: 'Workshop 4: Musik und Bewegung', text: 'Emotionen wahrnehmen, benennen und regulieren.',
+      body: "Denken Sie an eine junge Person, die keine Worte für ihre Gefühle findet. Oft zeigt ihr Körper sie schon: angespannte Schultern, unruhige Füße, die Art, wie sie den Raum betritt. Hier setzt dieser Workshop an. In drei praxisnahen Stunden erfahren Sie, wie Bewegung zu Musik jungen Menschen helfen kann, ihre Gefühle wahrzunehmen, sie zu benennen und wieder zu Ruhe oder neuer Energie zu finden. Sie probieren die Aktivitäten selbst aus: sich gemeinsam auf einen Beat einschwingen, sich zu Musik bewegen, die die Teilnehmenden von zu Hause mitbringen, ein Gefühl in eine Geste oder einen Klang verwandeln. Die Forschung legt nahe, dass gemeinsame Bewegung im selben Takt Vertrauen und Zugehörigkeit stärkt und dass es ein Gefühl von Kontrolle gibt, mit der Musik in Einklang zu kommen (Nijs & Nicolaou, 2021). Musik- oder Tanzerfahrung ist nicht nötig. Sie gehen mit sofort einsetzbaren Aktivitäten für Ihre eigenen Gruppen nach Hause – und vielleicht mit einem Moment zum Durchatmen für sich selbst." },
   },
 ];
 

@@ -6,22 +6,22 @@
 export const pageDescriptions = {
   '/project': {
     en: 'What Music4Resilience does, why and how: four experiential workshops that train youth workers in Luxembourg to support vulnerable young people through music.',
-    fr: 'Ce que fait Music4Resilience, pourquoi et comment : quatre ateliers pratiques qui forment les professionnels de la jeunesse au Luxembourg à accompagner les jeunes vulnérables par la musique.',
+    fr: 'Ce que fait Music4Resilience, pourquoi et comment : quatre ateliers pratiques qui forment les professionnel·les de la jeunesse au Luxembourg à accompagner les jeunes vulnérables par la musique.',
     de: 'Was Music4Resilience macht, warum und wie: vier praxisnahe Workshops, die Fachkräfte der Jugendarbeit in Luxemburg schulen, vulnerable Jugendliche mit Musik zu unterstützen.',
   },
   '/resources': {
     en: 'Music4Resilience resources for youth workers: the practitioner manual and workbook, a self-paced online course and project reports.',
-    fr: 'Les ressources de Music4Resilience pour les professionnels de la jeunesse : le manuel et le cahier d’exercices, un cours en ligne et les rapports du projet.',
+    fr: 'Les ressources de Music4Resilience pour les professionnel·les de la jeunesse : le manuel et le cahier d’exercices, un cours en ligne et les rapports du projet.',
     de: 'Ressourcen von Music4Resilience für Fachkräfte der Jugendarbeit: Handbuch und Arbeitsheft, ein Online-Kurs und Projektberichte.',
   },
   '/workshops': {
-    en: 'The four Music4Resilience workshops for youth workers: music and movement, musical care, inclusive music making, and music technology and disability.',
-    fr: 'Les quatre ateliers Music4Resilience pour les professionnels de la jeunesse : musique et mouvement, soin par la musique, pratique musicale inclusive, technologie et handicap.',
-    de: 'Die vier Music4Resilience-Workshops für Fachkräfte der Jugendarbeit: Musik und Bewegung, musikalische Fürsorge, inklusives Musizieren, Musiktechnologie und Behinderung.',
+    en: 'The four Music4Resilience workshops for youth workers: inclusive music making, musical care, music technology and disability, and music and movement.',
+    fr: 'Les quatre ateliers Music4Resilience pour les professionnel·les de la jeunesse : pratique musicale inclusive, soin par la musique, technologie et handicap, musique et mouvement.',
+    de: 'Die vier Music4Resilience-Workshops für Fachkräfte der Jugendarbeit: inklusives Musizieren, musikalische Fürsorge, Musiktechnologie und Behinderung, Musik und Bewegung.',
   },
   '/resources/manual-workbook': {
     en: 'The Music4Resilience practitioner manual and workbook: guidance and exercises for youth workers who use music with young people.',
-    fr: 'Le manuel et le cahier d’exercices de Music4Resilience : repères et exercices pour les professionnels de la jeunesse qui utilisent la musique avec les jeunes.',
+    fr: 'Le manuel et le cahier d’exercices de Music4Resilience : repères et exercices pour les professionnel·les de la jeunesse qui utilisent la musique avec les jeunes.',
     de: 'Handbuch und Arbeitsheft von Music4Resilience: Anleitungen und Übungen für Fachkräfte der Jugendarbeit, die mit Jugendlichen musizieren.',
   },
   '/resources/online-course': {
@@ -31,7 +31,7 @@ export const pageDescriptions = {
   },
   '/resources/reports': {
     en: 'Music4Resilience project reports and evaluation results: well-being, self-confidence and professional competence of the participating youth workers.',
-    fr: 'Rapports et résultats d’évaluation du projet Music4Resilience : bien-être, confiance en soi et compétences professionnelles des professionnels de la jeunesse participants.',
+    fr: 'Rapports et résultats d’évaluation du projet Music4Resilience : bien-être, confiance en soi et compétences professionnelles des professionnel·les de la jeunesse participant·es.',
     de: 'Projektberichte und Evaluationsergebnisse von Music4Resilience: Wohlbefinden, Selbstvertrauen und berufliche Kompetenz der teilnehmenden Fachkräfte.',
   },
   '/dissemination': {
@@ -60,7 +60,7 @@ export const pageDescriptions = {
 const itemTail = {
   '/workshops': {
     en: 'A Music4Resilience workshop for youth workers in Luxembourg.',
-    fr: 'Un atelier Music4Resilience pour les professionnels de la jeunesse au Luxembourg.',
+    fr: 'Un atelier Music4Resilience pour les professionnel·les de la jeunesse au Luxembourg.',
     de: 'Ein Music4Resilience-Workshop für Fachkräfte der Jugendarbeit in Luxemburg.',
   },
   '/resources/online-course': {

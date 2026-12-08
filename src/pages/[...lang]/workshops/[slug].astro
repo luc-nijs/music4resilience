@@ -8,5 +8,8 @@ export function getStaticPaths() {
     workshops(lang).map((item) => ({ params: { ...params, slug: item.slug }, props: { lang, item } })));
 }
 const { lang, item } = Astro.props;
+const section = pick(lang, { en: 'Workshops', fr: 'Ateliers', de: 'Workshops' });
 ---
-<ItemPage item={item} items={workshops(lang)} section={pick(lang, { en: 'Workshops', fr: 'Ateliers', de: 'Workshops' })} base="/workshops" lang={lang} />
+{item.body
+  ? <ItemPage item={item} items={workshops(lang)} section={section} base="/workshops" lang={lang}><p>{item.body}</p></ItemPage>
+  : <ItemPage item={item} items={workshops(lang)} section={section} base="/workshops" lang={lang} />}
