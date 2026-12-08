@@ -45,9 +45,9 @@ export const pageDescriptions = {
     de: 'Das Team von Music4Resilience: Potheini Vaiouli und Luc Nijs, Department of Education and Social Work, Universität Luxemburg.',
   },
   '/partners': {
-    en: 'Music4Resilience partners and funding: FEDAS, EME, the Croix-Rouge luxembourgeoise, the André Losch Fondation and the University of Luxembourg.',
-    fr: 'Partenaires et financement de Music4Resilience : FEDAS, EME, la Croix-Rouge luxembourgeoise, l’André Losch Fondation et l’Université du Luxembourg.',
-    de: 'Partner und Förderung von Music4Resilience: FEDAS, EME, die Croix-Rouge luxembourgeoise, die André Losch Fondation und die Universität Luxemburg.',
+    en: 'Music4Resilience funding: the project is supported by the André Losch Fondation and hosted by the University of Luxembourg.',
+    fr: 'Financement de Music4Resilience : le projet est soutenu par l’André Losch Fondation et accueilli par l’Université du Luxembourg.',
+    de: 'Förderung von Music4Resilience: Das Projekt wird von der André Losch Fondation gefördert und von der Universität Luxemburg getragen.',
   },
   '/contact': {
     en: 'Contact the Music4Resilience team at the University of Luxembourg, or register your interest in joining a workshop.',
