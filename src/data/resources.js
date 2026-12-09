@@ -6,21 +6,21 @@ import { pick } from '../i18n.js';
 const workshopTexts = [
   {
     slug: 'workshop-1', num: '1',
-    en: { title: 'Workshop 1: Inclusive Music Making', text: 'Planning and problem-solving.' },
-    fr: { title: 'Atelier 1 : Faire de la musique de manière inclusive', text: 'Planification et résolution de problèmes.' },
-    de: { title: 'Workshop 1: Inklusives Musizieren', text: 'Planen und Probleme lösen.' },
+    en: { title: 'Workshop 1: Inclusive Music Making' },
+    fr: { title: 'Atelier 1 : Faire de la musique de manière inclusive' },
+    de: { title: 'Workshop 1: Inklusives Musizieren' },
   },
   {
     slug: 'workshop-2', num: '2',
-    en: { title: 'Workshop 2: Musical Care', text: 'Communication and self-regulation.' },
-    fr: { title: 'Atelier 2 : Le soin par la musique', text: 'Communication et autorégulation.' },
-    de: { title: 'Workshop 2: Musikalische Fürsorge', text: 'Kommunikation und Selbstregulation.' },
+    en: { title: 'Workshop 2: Musical Care' },
+    fr: { title: 'Atelier 2 : Le soin par la musique' },
+    de: { title: 'Workshop 2: Musikalische Fürsorge' },
   },
   {
     slug: 'workshop-3', num: '3',
-    en: { title: 'Workshop 3: Music, Technology and Disability', text: 'Creativity and collaboration with accessible music technologies.' },
-    fr: { title: 'Atelier 3 : Musique, technologie et handicap', text: 'Créativité et collaboration grâce à des technologies musicales accessibles.' },
-    de: { title: 'Workshop 3: Musik, Technologie und Behinderung', text: 'Kreativität und Zusammenarbeit mit barrierefreien Musiktechnologien.' },
+    en: { title: 'Workshop 3: Music, Technology and Disability' },
+    fr: { title: 'Atelier 3 : Musique, technologie et handicap' },
+    de: { title: 'Workshop 3: Musik, Technologie und Behinderung' },
   },
   {
     slug: 'workshop-4', num: '4',
