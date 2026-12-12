@@ -26,7 +26,7 @@ const seeHere = ui[lang].seeHere;
 
 const t = pick(lang, {
   en: {
-    title: 'Home', news: 'News', highlights: 'Highlights', join: 'Join a workshop - Register your interest',
+    title: 'Home', photoAlt: 'Young people playing hand drums together in a circle', news: 'News', highlights: 'Highlights', join: 'Join a workshop - Register your interest',
     cards: [
       'Music4Resilience creates a <b>community-based music lab</b>: four participatory, hands-on workshops in which <b>youth workers</b> explore music as a tool to support vulnerable young people.',
       'Workshops connect music with <b>mental health and socio-emotional skills</b>: emotion awareness and regulation, communication, self-confidence and collaboration, supported by <b>easy-to-use music technology</b>.',
@@ -34,7 +34,7 @@ const t = pick(lang, {
     ],
   },
   fr: {
-    title: 'Accueil', news: 'Actualités', highlights: 'Points forts', join: 'Participer à un atelier - Manifester votre intérêt',
+    title: 'Accueil', photoAlt: 'Des jeunes jouent ensemble des percussions en cercle', news: 'Actualités', highlights: 'Points forts', join: 'Participer à un atelier - Manifester votre intérêt',
     cards: [
       'Music4Resilience crée un <b>laboratoire musical communautaire</b> : quatre ateliers participatifs et pratiques dans lesquels les <b>professionnel·les de la jeunesse</b> explorent la musique comme outil pour accompagner les jeunes vulnérables.',
       'Les ateliers relient la musique à la <b>santé mentale et aux compétences socio-émotionnelles</b> : conscience et régulation des émotions, communication, confiance en soi et collaboration, avec l’appui de <b>technologies musicales faciles à utiliser</b>.',
@@ -42,7 +42,7 @@ const t = pick(lang, {
     ],
   },
   de: {
-    title: 'Start', news: 'Neuigkeiten', highlights: 'Highlights', join: 'An einem Workshop teilnehmen - Interesse anmelden',
+    title: 'Start', photoAlt: 'Jugendliche spielen gemeinsam im Kreis auf Handtrommeln', news: 'Neuigkeiten', highlights: 'Highlights', join: 'An einem Workshop teilnehmen - Interesse anmelden',
     cards: [
       'Music4Resilience schafft ein <b>gemeinschaftsbasiertes Musiklabor</b>: vier partizipative, praxisnahe Workshops, in denen <b>Fachkräfte der Jugendarbeit</b> Musik als Mittel zur Unterstützung vulnerabler junger Menschen erkunden.',
       'Die Workshops verbinden Musik mit <b>psychischer Gesundheit und sozial-emotionalen Kompetenzen</b>: Emotionen wahrnehmen und regulieren, Kommunikation, Selbstvertrauen und Zusammenarbeit, unterstützt durch <b>einfach zu bedienende Musiktechnologie</b>.',
@@ -52,11 +52,14 @@ const t = pick(lang, {
 });
 ---
 <Base title={t.title} path="/" lang={lang}>
-  <section class="news" id="news" hidden={!shown.length}>
+  <section class="news">
     <div class="wrap">
-      <div class="news-box">
-        <h2>{t.news}</h2>
-        <div id="news-list" data-see-here={seeHere} data-lang={lang} set:html={newsHtml(shown, seeHere, lang)}></div>
+      <div class="news-row">
+        <div class="news-box" id="news" hidden={!shown.length}>
+          <h2>{t.news}</h2>
+          <div id="news-list" data-see-here={seeHere} data-lang={lang} set:html={newsHtml(shown, seeHere, lang)}></div>
+        </div>
+        <img class="home-photo" src="/images/home-drum-circle.jpg" alt={t.photoAlt} width="900" height="900" />
       </div>
     </div>
   </section>
