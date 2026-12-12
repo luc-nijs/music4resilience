@@ -168,6 +168,7 @@ p { margin: 0; }
 .resources { padding: 40px 0 30px; }
 .resources .intro { margin-top: 14px; line-height: 1.7; max-width: 860px; }
 .resources .intro.none { color: var(--slate); }
+.resources .topics { margin: 8px 0 26px 20px; line-height: 1.7; max-width: 860px; list-style: disc; }
 .crumbs { font-size: 14px; color: var(--slate); margin-bottom: 8px; }
 .crumbs a { color: var(--rust); font-weight: 800; text-decoration: none; }
 .crumbs a:hover { text-decoration: underline; }
