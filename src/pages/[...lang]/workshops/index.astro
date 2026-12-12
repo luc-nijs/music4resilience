@@ -20,13 +20,6 @@ const t = pick(lang, {
       'guidelines for implementation (group size, timing, instructor roles, ethics, logistics)',
       'tools for evaluation, assessment and self-reflection to consolidate learning',
     ],
-    topicsIntro: 'The workshops will cover the following topics:',
-    topics: [
-      ['Music and Movement', 'Emotion awareness, labelling and regulation'],
-      ['Musical Care', 'Communication (listening, presenting, assertiveness) and Self-regulation (self-confidence, agency, self-efficacy)'],
-      ['Inclusive Music Making', 'Planning and problem-solving (decision making, navigating resources, organization)'],
-      ['Music, Technology, and Disability', 'creativity and collaboration'],
-    ],
   },
   fr: {
     title: 'Ateliers',
@@ -40,13 +33,6 @@ const t = pick(lang, {
       'un programme détaillé',
       'des lignes directrices pour la mise en œuvre (taille du groupe, durée, rôle des intervenant·es, éthique, logistique)',
       'des outils d’évaluation, d’appréciation des acquis et d’autoréflexion pour consolider l’apprentissage',
-    ],
-    topicsIntro: 'Les ateliers abordent les thèmes suivants :',
-    topics: [
-      ['Musique et mouvement', 'prise de conscience, identification et régulation des émotions'],
-      ['Le soin par la musique', 'communication (écoute, prise de parole, affirmation de soi) et autorégulation (confiance en soi, capacité d’agir, sentiment d’efficacité personnelle)'],
-      ['Faire de la musique de manière inclusive', 'planification et résolution de problèmes (prise de décision, utilisation des ressources, organisation)'],
-      ['Musique, technologie et handicap', 'créativité et collaboration'],
     ],
   },
   de: {
@@ -62,16 +48,9 @@ const t = pick(lang, {
       'Leitlinien für die Umsetzung (Gruppengröße, Zeitplan, Rolle der Leitenden, Ethik, Logistik)',
       'Werkzeuge für Evaluation, Lernstandserhebung und Selbstreflexion zur Festigung des Gelernten',
     ],
-    topicsIntro: 'Die Workshops behandeln die folgenden Themen:',
-    topics: [
-      ['Musik und Bewegung', 'Emotionen wahrnehmen, benennen und regulieren'],
-      ['Musikalische Fürsorge', 'Kommunikation (Zuhören, Präsentieren, Durchsetzungsvermögen) und Selbstregulation (Selbstvertrauen, Handlungsfähigkeit, Selbstwirksamkeit)'],
-      ['Inklusives Musizieren', 'Planen und Probleme lösen (Entscheidungen treffen, Ressourcen nutzen, Organisation)'],
-      ['Musik, Technologie und Behinderung', 'Kreativität und Zusammenarbeit'],
-    ],
   },
 });
-const items = workshops(lang).map((x) => ({ ...x, href: href(lang, `/workshops/${x.slug}`) }));
+const items = workshops(lang).map((x) => ({ ...x, text: x.topic, href: href(lang, `/workshops/${x.slug}`) }));
 ---
 <Base title={t.title} path="/workshops" lang={lang}>
   <section class="resources">
@@ -81,10 +60,6 @@ const items = workshops(lang).map((x) => ({ ...x, href: href(lang, `/workshops/$
       <p class="intro">{t.includesIntro}</p>
       <ul class="topics">
         {t.includes.map((li) => <li>{li}</li>)}
-      </ul>
-      <p class="intro">{t.topicsIntro}</p>
-      <ul class="topics">
-        {t.topics.map(([h, p]) => <li><b>{h}</b>{lang === 'fr' ? ' : ' : ': '}{p}</li>)}
       </ul>
       <Blocks items={items} lang={lang} />
     </div>
