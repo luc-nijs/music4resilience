@@ -35,9 +35,9 @@ export const pageDescriptions = {
     de: 'Projektberichte und Evaluationsergebnisse von Music4Resilience: Wohlbefinden, Selbstvertrauen und berufliche Kompetenz der teilnehmenden Fachkräfte.',
   },
   '/dissemination': {
-    en: 'Music4Resilience workshop materials, publications and lectures, shared as the workshops take place from January to April 2027.',
-    fr: 'Matériel d’atelier, publications et conférences de Music4Resilience, partagés au fil des ateliers de janvier à avril 2027.',
-    de: 'Workshop-Materialien, Publikationen und Vorträge von Music4Resilience, veröffentlicht im Laufe der Workshops von Januar bis April 2027.',
+    en: 'Music4Resilience workshop materials, publications and lectures, shared as the workshops take place from February to April 2027.',
+    fr: 'Matériel d’atelier, publications et conférences de Music4Resilience, partagés au fil des ateliers de février à avril 2027.',
+    de: 'Workshop-Materialien, Publikationen und Vorträge von Music4Resilience, veröffentlicht im Laufe der Workshops von Februar bis April 2027.',
   },
   '/team': {
     en: 'The Music4Resilience team: Potheini Vaiouli and Luc Nijs, Department of Education and Social Work, University of Luxembourg.',
