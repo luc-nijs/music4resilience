@@ -8,7 +8,7 @@ export const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // "File > Share > Publish to web > CSV" address. Empty = use the starter file.
-export const SHEET_CSV_URL = '';
+export const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQbEiEaEIwxLgynEBneiZUoBhPh9v4HuwI5lI7C4Ii-r6Fi5iL6F8c6p5RN7TyK2jUNisQnVzx4FqNY/pub?output=csv';
 
 // The sheet's file id, from a Drive share link; empty for any other address.
 export function driveId(link) {
