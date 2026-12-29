@@ -2,7 +2,7 @@
 // /workshops/<slug> or /resources/online-course/<slug> (and /fr/…, /de/…). The slug stays the same in every language.
 // A workshop's date (YYYY-MM-DD) is written out in the page's language.
 // An optional body (plain text, \n\n between paragraphs) fills the page below the intro; without one the page says content is coming soon.
-// Optional tiles (name and photo, the same in every language) are shown below the body.
+// Optional tiles (name and photo, the same in every language) are shown below the body; clicking one opens its about text.
 import { pick } from '../i18n.js';
 
 const workshopTexts = [
@@ -21,9 +21,24 @@ const workshopTexts = [
   {
     slug: 'workshop-3', num: '3', date: '2027-04-16',
     tiles: [
-      { name: 'Launchpad', image: '/images/tech-launchpad.jpg', width: 447, height: 447 },
-      { name: 'Dato Duo', image: '/images/tech-dato-duo.jpg', width: 1000, height: 713 },
-      { name: 'Playtronica Touchme', image: '/images/tech-playtronica-touchme.jpg', width: 600, height: 600 },
+      { name: 'Launchpad', image: '/images/tech-launchpad.jpg', width: 447, height: 447,
+        about: {
+          en: "A grid of 64 light-up pads. Connected to a computer with music software, each pad can start a rhythm, a melody or a sound.\n\nOne press is enough to join in, and the coloured lights show what is playing. Several people can share the pads and build a piece of music together.",
+          fr: "Une grille de 64 pads lumineux. Relié à un ordinateur avec un logiciel de musique, chaque pad peut lancer un rythme, une mélodie ou un son.\n\nUne simple pression suffit pour participer, et les lumières colorées montrent ce qui est en train de jouer. Plusieurs personnes peuvent se partager les pads et construire un morceau ensemble.",
+          de: "Ein Raster aus 64 leuchtenden Pads. Mit einem Computer und Musiksoftware verbunden, kann jedes Pad einen Rhythmus, eine Melodie oder einen Klang starten.\n\nEin Druck genügt, um mitzumachen, und die farbigen Lichter zeigen, was gerade spielt. Mehrere Personen können sich die Pads teilen und gemeinsam ein Musikstück aufbauen.",
+        } },
+      { name: 'Dato Duo', image: '/images/tech-dato-duo.jpg', width: 1000, height: 713,
+        about: {
+          en: "A synthesizer made for two people, who sit facing each other. One side creates a repeating melody, the other side shapes how it sounds with sliders and buttons.\n\nBoth players change the same music, so they listen and respond to each other. It has a built-in speaker and needs no computer.",
+          fr: "Un synthétiseur conçu pour deux personnes, assises face à face. D’un côté, on crée une mélodie qui se répète ; de l’autre, on en façonne le son avec des curseurs et des boutons.\n\nLes deux personnes transforment la même musique : elles s’écoutent et se répondent. L’instrument a un haut-parleur intégré et fonctionne sans ordinateur.",
+          de: "Ein Synthesizer für zwei Personen, die sich gegenübersitzen. Auf der einen Seite entsteht eine sich wiederholende Melodie, auf der anderen wird ihr Klang mit Schiebereglern und Tasten geformt.\n\nBeide verändern dieselbe Musik, hören einander zu und reagieren aufeinander. Das Instrument hat einen eingebauten Lautsprecher und braucht keinen Computer.",
+        } },
+      { name: 'Playtronica Touchme', image: '/images/tech-playtronica-touchme.jpg', width: 600, height: 600,
+        about: {
+          en: "A small device that turns touch into music. Two people each hold one of the gold pads; when they touch hands, they hear a sound. The way they touch changes the sound.\n\nIt connects to a computer, tablet or phone, which plays the sounds. It also works with other things that conduct electricity, such as fruit, plants or water.",
+          fr: "Un petit appareil qui transforme le toucher en musique. Deux personnes tiennent chacune l’une des surfaces dorées ; quand leurs mains se touchent, un son se fait entendre. La manière de se toucher modifie le son.\n\nIl se branche à un ordinateur, une tablette ou un téléphone, qui joue les sons. Il fonctionne aussi avec d’autres éléments conducteurs, comme des fruits, des plantes ou de l’eau.",
+          de: "Ein kleines Gerät, das Berührung in Musik verwandelt. Zwei Personen halten je eine der goldenen Flächen; berühren sich ihre Hände, erklingt ein Ton. Die Art der Berührung verändert den Klang.\n\nEs wird an einen Computer, ein Tablet oder ein Telefon angeschlossen, das die Klänge abspielt. Es funktioniert auch mit anderen leitenden Dingen wie Obst, Pflanzen oder Wasser.",
+        } },
     ],
     en: { title: 'Workshop 3: Music, Technology and Disability', topic: 'Creativity and collaboration', body: "Touch, press, play! Try easy-to-use music technologies, such as Launchpad, Dato Duo, and Playtronica’s Touchme/Playtron, and discover how they let everyone join in and create music together, whatever their abilities or experience.\n\nMaking music with technology can give people with disabilities confidence, a sense of achievement and new friendships (Samuels, 2019). These are important building blocks of resilience (Nijs & Nicolaou, 2021).\n\nNo musical or technical experience is needed. You’ll leave with simple activities to use with your own groups." },
     fr: { title: 'Atelier 3 : Musique, technologie et handicap', topic: 'Créativité et collaboration', body: "Touchez, appuyez, jouez ! Essayez des technologies musicales faciles à utiliser, comme le Launchpad, le Dato Duo et le Touchme/Playtron de Playtronica, et découvrez comment elles permettent à chaque personne de participer et de créer de la musique avec les autres, quelles que soient ses capacités ou son expérience.\n\nFaire de la musique avec la technologie peut apporter aux personnes en situation de handicap de la confiance, un sentiment de réussite et de nouvelles amitiés (Samuels, 2019). Ce sont des éléments importants pour construire la résilience (Nijs & Nicolaou, 2021).\n\nAucune expérience musicale ou technique n’est nécessaire. Vous repartirez avec des activités simples à utiliser avec vos propres groupes." },
@@ -55,7 +70,7 @@ const longDate = (date, lang) => {
 };
 
 const inLang = (list, lang) => list.map(({ slug, num, date, tiles, ...texts }) => ({
-  slug, num, tiles, when: date && longDate(date, lang), ...pick(lang, texts),
+  slug, num, tiles: tiles?.map((tile) => ({ ...tile, about: pick(lang, tile.about) })), when: date && longDate(date, lang), ...pick(lang, texts),
 }));
 export const workshops = (lang = 'en') => inLang(workshopTexts, lang);
 export const courseModules = (lang = 'en') => inLang(moduleTexts, lang);

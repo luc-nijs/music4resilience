@@ -189,11 +189,21 @@ a.block:hover .num, a.block:hover .go { color: #fff; }
 .item-body { margin-top: 26px; max-width: 860px; line-height: 1.8; }
 .item-body .none { color: var(--slate); }
 .item-body:not(.refs) > p + p { margin-top: 16px; }
-/* Photo tiles below a workshop's text */
-.tech-tiles { list-style: none; grid-template-columns: repeat(3, 1fr); gap: 11px; margin: 32px 0 0; padding: 0; display: grid; }
-.tech-tiles li { border: 1px solid var(--grey); background: #fff; }
-.tech-tiles img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; padding: 16px; box-sizing: border-box; }
-.tech-tiles p { background: var(--peach); text-align: center; font: 800 16px/1.35 var(--sans); padding: 14px 12px; }
+/* Photo tiles below a workshop's text. The open tile grows down over the gap and covers
+   the panel's top line, so tile and panel share one frame. */
+.tech-tiles { --line: 2px; --gap: 16px; grid-template-columns: repeat(3, 1fr); column-gap: 11px; margin: 32px 0 0; display: grid; }
+.tech-tile { grid-row: 1; min-width: 0; color: inherit; background: #fff; border: var(--line) solid var(--grey); border-radius: 0; margin: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; transition: border-color .2s; }
+.tech-tile:hover { border-color: var(--rust); }
+.tech-tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.tech-tile img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; padding: 16px; }
+.tech-name { width: 100%; background: var(--peach); text-align: center; font: 800 16px/1.35 var(--sans); padding: 14px 12px; }
+.tech-name::after { content: "+"; color: var(--rust); margin-left: 8px; }
+.tech-tile[aria-expanded="true"] { z-index: 1; position: relative; border-color: var(--rust); border-bottom: 0; margin-bottom: calc(-1 * var(--line)); padding-bottom: calc(var(--gap) + var(--line)); }
+.tech-tile[aria-expanded="true"] .tech-name::after { content: "−"; }
+/* Closed tiles keep the same height while another one is open. */
+.tech-tiles:has([aria-expanded="true"]) .tech-tile[aria-expanded="false"] { margin-bottom: var(--gap); }
+.tech-panel { grid-row: 2; grid-column: 1 / -1; background: #fff; border: var(--line) solid var(--rust); padding: 24px 28px 26px; }
+.tech-panel p + p { margin-top: 12px; }
 /* Reference list: hanging indent, space between entries */
 .refs p { padding-left: 32px; text-indent: -32px; overflow-wrap: anywhere; }
 .refs p + p { margin-top: 18px; }
@@ -204,6 +214,9 @@ a.block:hover .num, a.block:hover .go { color: #fff; }
 /* Phone */
 @media (max-width: 760px) {
   .tech-tiles { grid-template-columns: 1fr; }
+  .tech-tile, .tech-panel { grid-row: auto; }
+  .tech-tile, .tech-tiles:has([aria-expanded="true"]) .tech-tile[aria-expanded="false"] { margin-bottom: 11px; }
+  .tech-panel { margin-bottom: 11px; padding: 18px 18px 20px; }
   .langs { position: static; display: flex; justify-content: flex-end; padding-top: 8px; }
   .brand { font-size: 40px; }
   .tagline { letter-spacing: .2em; margin-bottom: 20px; font-size: 14px; line-height: 1.8; }

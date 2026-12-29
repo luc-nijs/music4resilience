@@ -1,0 +1,29 @@
+---
+// Photo tiles that open: a click extends the tile's frame into a panel below the row
+// (on a phone: right below the tile). One is open at a time; a second click closes it.
+interface Tile { name: string; image: string; width: number; height: number; about: string }
+interface Props { tiles: Tile[] }
+const { tiles } = Astro.props;
+---
+<div class="tech-tiles">
+  {tiles.map(({ name, image, width, height, about }, i) => <>
+    <button class="tech-tile" type="button" id={`tech-tile-${i}`} aria-expanded="false" aria-controls={`tech-panel-${i}`}>
+      <img src={image} alt="" width={width} height={height} />
+      <span class="tech-name">{name}</span>
+    </button>
+    <div class="tech-panel" id={`tech-panel-${i}`} role="region" aria-labelledby={`tech-tile-${i}`} hidden>
+      {about.split('\n\n').map((text) => <p>{text}</p>)}
+    </div>
+  </>)}
+</div>
+<script>
+  const tiles = document.querySelectorAll<HTMLButtonElement>('.tech-tile');
+  tiles.forEach((tile) => tile.addEventListener('click', () => {
+    const opening = tile.getAttribute('aria-expanded') !== 'true';
+    tiles.forEach((other) => {
+      const open = opening && other === tile;
+      other.setAttribute('aria-expanded', String(open));
+      document.getElementById(other.getAttribute('aria-controls')!)!.hidden = !open;
+    });
+  }));
+</script>
