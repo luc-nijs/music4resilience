@@ -4,5 +4,6 @@
 // The url is optional. While the list is empty, the page says content is coming soon.
 export const literature = [
   { ref: 'Nijs, L., &amp; Nicolaou, G. (2021). Flourishing in Resonance: Joint Resilience Building Through Music and Motion. <i>Frontiers in Psychology</i>, <i>12</i>.', url: 'https://doi.org/10.3389/fpsyg.2021.666702' },
+  { ref: 'Vaiouli, P., &amp; Ogle, L. (2015). Music Strategies to Promote Engagement and Academic Growth of Young Children With ASD in the Inclusive Classroom. <i>Young Exceptional Children</i>, <i>18</i>(2), 19–28.', url: 'https://doi.org/10.1177/1096250614523968' },
   { ref: 'Vaiouli, P., Theodorou, M., &amp; Panayiotou, G. (2024). Theory-Guided Music-Based Program to Facilitate Inclusive Emotion Regulation Skills Development in University Students. In L. Ioannidou &amp; A. Argyriadi (Eds.), <i>Effective Practices for Mental Health Promotion in Education</i> (pp. 297–326). IGI Global.', url: 'https://doi.org/10.4018/979-8-3693-5325-7.ch012' },
 ];
