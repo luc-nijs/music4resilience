@@ -2,6 +2,7 @@
 // /workshops/<slug> or /resources/online-course/<slug> (and /fr/…, /de/…). The slug stays the same in every language.
 // A workshop's date (YYYY-MM-DD) is written out in the page's language.
 // An optional body (plain text, \n\n between paragraphs) fills the page below the intro; without one the page says content is coming soon.
+// Optional tiles (name and photo, the same in every language) are shown below the body.
 import { pick } from '../i18n.js';
 
 const workshopTexts = [
@@ -19,6 +20,11 @@ const workshopTexts = [
   },
   {
     slug: 'workshop-3', num: '3', date: '2027-04-16',
+    tiles: [
+      { name: 'Launchpad', image: '/images/tech-launchpad.jpg', width: 447, height: 447 },
+      { name: 'Dato Duo', image: '/images/tech-dato-duo.jpg', width: 1000, height: 713 },
+      { name: 'Playtronica Touchme', image: '/images/tech-playtronica-touchme.jpg', width: 600, height: 600 },
+    ],
     en: { title: 'Workshop 3: Music, Technology and Disability', topic: 'Creativity and collaboration', body: "Touch, press, play! Try easy-to-use music technologies, such as Launchpad, Dato Duo, and Playtronica’s Touchme/Playtron, and discover how they let everyone join in and create music together, whatever their abilities or experience.\n\nMaking music with technology can give people with disabilities confidence, a sense of achievement and new friendships (Samuels, 2019). These are important building blocks of resilience (Nijs & Nicolaou, 2021).\n\nNo musical or technical experience is needed. You’ll leave with simple activities to use with your own groups." },
     fr: { title: 'Atelier 3 : Musique, technologie et handicap', topic: 'Créativité et collaboration', body: "Touchez, appuyez, jouez ! Essayez des technologies musicales faciles à utiliser, comme le Launchpad, le Dato Duo et le Touchme/Playtron de Playtronica, et découvrez comment elles permettent à chaque personne de participer et de créer de la musique avec les autres, quelles que soient ses capacités ou son expérience.\n\nFaire de la musique avec la technologie peut apporter aux personnes en situation de handicap de la confiance, un sentiment de réussite et de nouvelles amitiés (Samuels, 2019). Ce sont des éléments importants pour construire la résilience (Nijs & Nicolaou, 2021).\n\nAucune expérience musicale ou technique n’est nécessaire. Vous repartirez avec des activités simples à utiliser avec vos propres groupes." },
     de: { title: 'Workshop 3: Musik, Technologie und Behinderung', topic: 'Kreativität und Zusammenarbeit', body: "Berühren, drücken, spielen! Probieren Sie einfach zu bedienende Musiktechnologien wie Launchpad, Dato Duo und Touchme/Playtron von Playtronica aus und entdecken Sie, wie alle damit mitmachen und gemeinsam Musik gestalten können, unabhängig von ihren Fähigkeiten oder ihrer Erfahrung.\n\nMusizieren mit Technologie kann Menschen mit Behinderungen Selbstvertrauen, Erfolgserlebnisse und neue Freundschaften geben (Samuels, 2019). Das sind wichtige Bausteine der Resilienz (Nijs & Nicolaou, 2021).\n\nMusikalische oder technische Erfahrung ist nicht nötig. Sie nehmen einfache Aktivitäten für Ihre eigenen Gruppen mit." },
@@ -48,8 +54,8 @@ const longDate = (date, lang) => {
   return text[0].toUpperCase() + text.slice(1);
 };
 
-const inLang = (list, lang) => list.map(({ slug, num, date, ...texts }) => ({
-  slug, num, when: date && longDate(date, lang), ...pick(lang, texts),
+const inLang = (list, lang) => list.map(({ slug, num, date, tiles, ...texts }) => ({
+  slug, num, tiles, when: date && longDate(date, lang), ...pick(lang, texts),
 }));
 export const workshops = (lang = 'en') => inLang(workshopTexts, lang);
 export const courseModules = (lang = 'en') => inLang(moduleTexts, lang);

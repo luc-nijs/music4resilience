@@ -188,6 +188,12 @@ a.block:hover .num, a.block:hover .go { color: #fff; }
 .item-num { font: 700 48px/1 var(--serif); color: var(--rust); margin-top: 10px; }
 .item-body { margin-top: 26px; max-width: 860px; line-height: 1.8; }
 .item-body .none { color: var(--slate); }
+.item-body:not(.refs) > p + p { margin-top: 16px; }
+/* Photo tiles below a workshop's text */
+.tech-tiles { list-style: none; grid-template-columns: repeat(3, 1fr); gap: 11px; margin: 32px 0 0; padding: 0; display: grid; }
+.tech-tiles li { border: 1px solid var(--grey); background: #fff; }
+.tech-tiles img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; padding: 16px; box-sizing: border-box; }
+.tech-tiles p { background: var(--peach); text-align: center; font: 800 16px/1.35 var(--sans); padding: 14px 12px; }
 /* Reference list: hanging indent, space between entries */
 .refs p { padding-left: 32px; text-indent: -32px; overflow-wrap: anywhere; }
 .refs p + p { margin-top: 18px; }
@@ -197,6 +203,7 @@ a.block:hover .num, a.block:hover .go { color: #fff; }
 
 /* Phone */
 @media (max-width: 760px) {
+  .tech-tiles { grid-template-columns: 1fr; }
   .langs { position: static; display: flex; justify-content: flex-end; padding-top: 8px; }
   .brand { font-size: 40px; }
   .tagline { letter-spacing: .2em; margin-bottom: 20px; font-size: 14px; line-height: 1.8; }

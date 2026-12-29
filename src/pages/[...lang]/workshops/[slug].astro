@@ -17,5 +17,5 @@ const { lang, item } = Astro.props;
 const section = pick(lang, { en: 'Workshops', fr: 'Ateliers', de: 'Workshops' });
 ---
 {item.body
-  ? <ItemPage item={item} items={workshops(lang)} section={section} base="/workshops" lang={lang}>{item.body.split('\n\n').map((text) => <p>{text}</p>)}</ItemPage>
+  ? <ItemPage item={item} items={workshops(lang)} section={section} base="/workshops" lang={lang}>{item.body.split('\n\n').map((text) => <p>{text}</p>)}{item.tiles && <ul class="tech-tiles">{item.tiles.map(({ name, image, width, height }) => <li><img src={image} alt="" width={width} height={height} /><p>{name}</p></li>)}</ul>}</ItemPage>
   : <ItemPage item={item} items={workshops(lang)} section={section} base="/workshops" lang={lang} />}
