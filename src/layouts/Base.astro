@@ -103,5 +103,17 @@ const siteData = {
         });
       })();
     </script>
+    <!-- Statcounter: invisible visitor counter, on the published site only (not in the local preview). -->
+    {import.meta.env.PROD && (
+      <Fragment>
+        <script is:inline>
+          var sc_project=13384264;
+          var sc_invisible=1;
+          var sc_security="c5469c0c";
+        </script>
+        <script is:inline src="https://www.statcounter.com/counter/counter.js" async></script>
+        <noscript><div class="statcounter"><a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13384264/0/c5469c0c/1/" alt="Web Analytics Made Easy - Statcounter" referrerpolicy="no-referrer-when-downgrade" /></a></div></noscript>
+      </Fragment>
+    )}
   </body>
 </html>
