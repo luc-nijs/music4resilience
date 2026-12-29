@@ -19,7 +19,7 @@ const t = pick(lang, {
       <h2 class="title">{t.title}</h2>
       <p class="intro">{t.intro}</p>
       {literature.length
-        ? <div class="item-body">{literature.map(({ ref, url }) => <p><Fragment set:html={ref} />{url && <> <a href={url}>{url}</a></>}</p>)}</div>
+        ? <div class="item-body refs">{literature.map(({ ref, url }) => <p><Fragment set:html={ref} />{url && <> <a href={url}>{url}</a></>}</p>)}</div>
         : <p class="intro none">{ui[lang].soon}.</p>}
     </div>
   </section>

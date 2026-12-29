@@ -188,6 +188,9 @@ a.block:hover .num, a.block:hover .go { color: #fff; }
 .item-num { font: 700 48px/1 var(--serif); color: var(--rust); margin-top: 10px; }
 .item-body { margin-top: 26px; max-width: 860px; line-height: 1.8; }
 .item-body .none { color: var(--slate); }
+/* Reference list: hanging indent, space between entries */
+.refs p { padding-left: 32px; text-indent: -32px; overflow-wrap: anywhere; }
+.refs p + p { margin-top: 18px; }
 .pager { border-top: 1px solid var(--grey); display: flex; justify-content: space-between; gap: 20px; margin-top: 50px; padding-top: 18px; font-size: 15px; }
 .pager a { color: var(--rust); font-weight: 800; text-decoration: none; }
 .pager a:hover { text-decoration: underline; }
