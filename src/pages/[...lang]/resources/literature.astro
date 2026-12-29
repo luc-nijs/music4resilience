@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import { literature } from '../../../data/literature.js';
+import { langPaths, pick, ui } from '../../../i18n.js';
+
+export function getStaticPaths() { return langPaths(); }
+const { lang } = Astro.props;
+const t = pick(lang, {
+  en: { title: 'Literature', intro: 'A list of relevant scientific publications.' },
+  fr: { title: 'Littérature', intro: 'Une liste de publications scientifiques pertinentes.' },
+  de: { title: 'Literatur', intro: 'Eine Liste relevanter wissenschaftlicher Publikationen.' },
+});
+---
+<Base title={t.title} path="/resources/literature" lang={lang}>
+  <section class="resources">
+    <div class="wrap">
+      <Crumbs lang={lang} trail={[{ label: t.title }]} />
+      <h2 class="title">{t.title}</h2>
+      <p class="intro">{t.intro}</p>
+      {literature.length
+        ? <div class="item-body">{literature.map(({ ref, url }) => <p><Fragment set:html={ref} />{url && <> <a href={url}>{url}</a></>}</p>)}</div>
+        : <p class="intro none">{ui[lang].soon}.</p>}
+    </div>
+  </section>
+</Base>

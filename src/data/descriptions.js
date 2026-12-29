@@ -10,9 +10,9 @@ export const pageDescriptions = {
     de: 'Was Music4Resilience macht, warum und wie: vier praxisnahe Workshops, die Fachkräfte der Jugendarbeit in Luxemburg schulen, vulnerable Jugendliche mit Musik zu unterstützen.',
   },
   '/resources': {
-    en: 'Music4Resilience resources for youth workers: the practitioner manual and workbook, a self-paced online course and project reports.',
-    fr: 'Les ressources de Music4Resilience pour les professionnel·les de la jeunesse : le manuel et le cahier d’exercices, un cours en ligne et les rapports du projet.',
-    de: 'Ressourcen von Music4Resilience für Fachkräfte der Jugendarbeit: Handbuch und Arbeitsheft, ein Online-Kurs und Projektberichte.',
+    en: 'Music4Resilience resources for youth workers: the practitioner manual and workbook, a self-paced online course, project reports and scientific literature.',
+    fr: 'Les ressources de Music4Resilience pour les professionnel·les de la jeunesse : le manuel et le cahier d’exercices, un cours en ligne, les rapports du projet et la littérature scientifique.',
+    de: 'Ressourcen von Music4Resilience für Fachkräfte der Jugendarbeit: Handbuch und Arbeitsheft, ein Online-Kurs, Projektberichte und wissenschaftliche Literatur.',
   },
   '/workshops': {
     en: 'The four Music4Resilience workshops for youth workers: inclusive music making, musical care, music technology and disability, and music and movement.',
@@ -33,6 +33,11 @@ export const pageDescriptions = {
     en: 'Music4Resilience project reports and evaluation results: well-being, self-confidence and professional competence of the participating youth workers.',
     fr: 'Rapports et résultats d’évaluation du projet Music4Resilience : bien-être, confiance en soi et compétences professionnelles des professionnel·les de la jeunesse participant·es.',
     de: 'Projektberichte und Evaluationsergebnisse von Music4Resilience: Wohlbefinden, Selbstvertrauen und berufliche Kompetenz der teilnehmenden Fachkräfte.',
+  },
+  '/resources/literature': {
+    en: 'Relevant scientific publications selected by Music4Resilience on music, resilience, well-being and work with young people.',
+    fr: 'Publications scientifiques pertinentes sélectionnées par Music4Resilience sur la musique, la résilience, le bien-être et le travail avec les jeunes.',
+    de: 'Relevante wissenschaftliche Publikationen, ausgewählt von Music4Resilience, zu Musik, Resilienz, Wohlbefinden und der Arbeit mit jungen Menschen.',
   },
   '/dissemination': {
     en: 'Music4Resilience workshop materials, publications and lectures, shared as the workshops take place from February to May 2027.',

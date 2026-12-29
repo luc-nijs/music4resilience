@@ -14,6 +14,7 @@ const t = pick(lang, {
       ['Manual & Workbook', 'The practitioner manual and the accompanying workbook.'],
       ['Online course', 'Self-paced modules on music, well-being and youth work.'],
       ['Reports', 'Project reports and evaluation results.'],
+      ['Literature', 'A list of relevant scientific publications.'],
     ],
   },
   fr: {
@@ -23,6 +24,7 @@ const t = pick(lang, {
       ['Manuel & cahier d’exercices', 'Le manuel pour les praticiens et le cahier d’exercices qui l’accompagne.'],
       ['Cours en ligne', 'Des modules à suivre à son rythme sur la musique, le bien-être et le travail de jeunesse.'],
       ['Rapports', 'Rapports du projet et résultats de l’évaluation.'],
+      ['Littérature', 'Une liste de publications scientifiques pertinentes.'],
     ],
   },
   de: {
@@ -32,10 +34,11 @@ const t = pick(lang, {
       ['Handbuch & Arbeitsheft', 'Das Handbuch für die Praxis und das begleitende Arbeitsheft.'],
       ['Online-Kurs', 'Module im eigenen Tempo zu Musik, Wohlbefinden und Jugendarbeit.'],
       ['Berichte', 'Projektberichte und Evaluationsergebnisse.'],
+      ['Literatur', 'Eine Liste relevanter wissenschaftlicher Publikationen.'],
     ],
   },
 });
-const paths = ['/resources/manual-workbook', '/resources/online-course', '/resources/reports'];
+const paths = ['/resources/manual-workbook', '/resources/online-course', '/resources/reports', '/resources/literature'];
 const items = t.items.map(([title, text], i) => ({ title, text, href: href(lang, paths[i]) }));
 ---
 <Base title={t.title} path="/resources" lang={lang}>
@@ -43,7 +46,7 @@ const items = t.items.map(([title, text], i) => ({ title, text, href: href(lang,
     <div class="wrap">
       <h2 class="title">{t.title}</h2>
       <p class="intro">{t.intro}</p>
-      <Blocks items={items} cols={3} lang={lang} />
+      <Blocks items={items} cols={2} lang={lang} />
     </div>
   </section>
 </Base>
