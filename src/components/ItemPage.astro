@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Crumbs from './Crumbs.astro';
 import { href, ui } from '../i18n.js';
 import { itemDescription } from '../data/descriptions.js';
-interface Item { slug: string; num: string; title: string; text?: string }
+interface Item { slug: string; num: string; title: string; text?: string; when?: string }
 interface Props { item: Item; items: Item[]; section: string; base: string; lang?: string }
 const { item, items, section, base, lang = 'en' } = Astro.props;
 const t = ui[lang];
@@ -20,6 +20,7 @@ const at = (slug) => href(lang, `${base}/${slug}`);
       <Crumbs lang={lang} root={base.startsWith('/resources/') ? '/resources' : null} trail={[{ label: section, href: href(lang, base) }, { label: item.title }]} />
       <p class="item-num">{item.num}</p>
       <h2 class="title">{item.title}</h2>
+      {item.when && <p class="intro"><b>{item.when}</b></p>}
       {item.text && <p class="intro">{item.text}</p>}
       <div class="item-body">
         <slot><p class="none">{t.contentSoon}</p></slot>

@@ -1,7 +1,7 @@
 ---
 // A grid of coloured blocks. A block with an href is a link; without one it shows "Coming soon".
 import { ui } from '../i18n.js';
-interface Item { title: string; text?: string; href?: string; num?: string }
+interface Item { title: string; text?: string; when?: string; href?: string; num?: string }
 interface Props { items: Item[]; cols?: 2 | 3; lang?: string }
 const { items, cols = 2, lang = 'en' } = Astro.props;
 const t = ui[lang];
@@ -13,6 +13,7 @@ const t = ui[lang];
         {it.num && <p class="num">{it.num}</p>}
         <h3>{it.title}</h3>
         {it.text && <p>{it.text}</p>}
+        {it.when && <p><b>{it.when}</b></p>}
         <p class="go">{it.href ? t.open : t.soon}</p>
       </>
     );
