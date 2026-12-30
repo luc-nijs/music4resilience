@@ -3,6 +3,7 @@
 // A workshop's date (YYYY-MM-DD) is written out in the page's language.
 // An optional body (plain text, \n\n between paragraphs) fills the page below the intro; without one the page says content is coming soon.
 // Optional tiles (name and photo, the same in every language) are shown below the body; clicking one opens its about text.
+// A tile with a page (English address) gets a "More information" link to it below that text.
 import { pick } from '../i18n.js';
 
 const workshopTexts = [
@@ -21,7 +22,7 @@ const workshopTexts = [
   {
     slug: 'workshop-3', num: '3', date: '2027-04-16',
     tiles: [
-      { name: 'Launchpad', image: '/images/tech-launchpad.jpg', width: 447, height: 447,
+      { name: 'Launchpad', image: '/images/tech-launchpad.jpg', width: 447, height: 447, page: '/resources/course-materials/launchpad',
         about: {
           en: "A grid of 64 light-up pads. Connected to a computer with music software, each pad can start a rhythm, a melody or a sound.\n\nOne press is enough to join in, and the coloured lights show what is playing. Several people can share the pads and build a piece of music together.",
           fr: "Une grille de 64 pads lumineux. Relié à un ordinateur avec un logiciel de musique, chaque pad peut lancer un rythme, une mélodie ou un son.\n\nUne simple pression suffit pour participer, et les lumières colorées montrent ce qui est en train de jouer. Plusieurs personnes peuvent se partager les pads et construire un morceau ensemble.",

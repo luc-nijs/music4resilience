@@ -32,6 +32,7 @@ export const ui = {
     contentSoon: 'Content coming soon.',
     pages: 'pages',
     seeHere: 'see here',
+    moreInfo: 'More information',
   },
   fr: {
     homeTitle: 'Music4Resilience | musique & travail de jeunesse',
@@ -46,6 +47,7 @@ export const ui = {
     contentSoon: 'Contenu bientôt disponible.',
     pages: 'pages',
     seeHere: 'voir ici',
+    moreInfo: 'Plus d’informations',
   },
   de: {
     homeTitle: 'Music4Resilience | Musik & Jugendarbeit',
@@ -60,5 +62,6 @@ export const ui = {
     contentSoon: 'Inhalt demnächst verfügbar.',
     pages: 'Seiten',
     seeHere: 'mehr dazu',
+    moreInfo: 'Weitere Informationen',
   },
 };

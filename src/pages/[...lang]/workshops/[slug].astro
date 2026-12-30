@@ -18,5 +18,5 @@ const { lang, item } = Astro.props;
 const section = pick(lang, { en: 'Workshops', fr: 'Ateliers', de: 'Workshops' });
 ---
 {item.body
-  ? <ItemPage item={item} items={workshops(lang)} section={section} base="/workshops" lang={lang}>{item.body.split('\n\n').map((text) => <p>{text}</p>)}{item.tiles && <TechTiles tiles={item.tiles} />}</ItemPage>
+  ? <ItemPage item={item} items={workshops(lang)} section={section} base="/workshops" lang={lang}>{item.body.split('\n\n').map((text) => <p>{text}</p>)}{item.tiles && <TechTiles tiles={item.tiles} lang={lang} />}</ItemPage>
   : <ItemPage item={item} items={workshops(lang)} section={section} base="/workshops" lang={lang} />}

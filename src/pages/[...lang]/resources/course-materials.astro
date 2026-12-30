@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const title = pick(lang, { en: 'Course materials', fr: 'Supports de cours', de: 'Kursmaterialien' });
 const technologies = pick(lang, { en: 'Technologies', fr: 'Technologies', de: 'Technologien' });
 // Each tile links to its own page, which is not in the menu.
-const tiles = [{ ...technology('Launchpad', lang), path: '/resources/course-materials/launchpad' }];
+const tiles = [technology('Launchpad', lang)];
 ---
 <Base title={title} path="/resources/course-materials" lang={lang}>
   <section class="resources">
@@ -18,8 +18,8 @@ const tiles = [{ ...technology('Launchpad', lang), path: '/resources/course-mate
       <h2 class="title">{title}</h2>
       <h3 class="subtitle">{technologies}</h3>
       <div class="tech-tiles">
-        {tiles.map(({ name, image, width, height, path }) => (
-          <a class="tech-tile" href={href(lang, path)}>
+        {tiles.map(({ name, image, width, height, page }) => (
+          <a class="tech-tile" href={href(lang, page)}>
             <img src={image} alt="" width={width} height={height} />
             <span class="tech-name">{name}</span>
           </a>

@@ -202,6 +202,7 @@ a.block:hover .num, a.block:hover .go { color: #fff; }
 .tech-tiles:has([aria-expanded="true"]) .tech-tile[aria-expanded="false"] { margin-bottom: var(--gap); }
 .tech-panel { grid-row: 2; grid-column: 1 / -1; background: #fff; border: var(--line) solid var(--rust); padding: 24px 28px 26px; }
 .tech-panel p + p { margin-top: 12px; }
+.tech-panel .more a { color: var(--rust); font-weight: 800; }
 /* A tile that links to a page instead of opening a panel. */
 a.tech-tile { text-decoration: none; }
 a.tech-tile .tech-name::after { content: none; }
