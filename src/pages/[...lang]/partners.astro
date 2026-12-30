@@ -10,18 +10,21 @@ const t = pick(lang, {
     funder: 'Funder', host: 'Host institution',
     losch: 'Music4Resilience is supported by the André Losch Fondation (2026–2027).',
     uni: 'University of Luxembourg', uniText: 'Department of Education and Social Work, Belval Campus.',
+    partner: 'Partner', alicesText: 'A space for collaboration between the University and Luxembourg’s social sector.',
   },
   fr: {
     title: 'Partenaires', funding: 'Financement',
     funder: 'Bailleur de fonds', host: 'Institution d’accueil',
     losch: 'Music4Resilience est soutenu par l’André Losch Fondation (2026–2027).',
     uni: 'Université du Luxembourg', uniText: 'Département des sciences de l’éducation et du travail social, Campus Belval.',
+    partner: 'Partenaire', alicesText: 'Un espace de collaboration entre l’Université et le secteur social luxembourgeois.',
   },
   de: {
     title: 'Partner', funding: 'Förderung',
     funder: 'Förderer', host: 'Trägerinstitution',
     losch: 'Music4Resilience wird von der André Losch Fondation gefördert (2026–2027).',
     uni: 'Universität Luxemburg', uniText: 'Department of Education and Social Work, Campus Belval.',
+    partner: 'Partner', alicesText: 'Ein Raum für die Zusammenarbeit zwischen der Universität und dem luxemburgischen Sozialsektor.',
   },
 });
 ---
@@ -43,6 +46,13 @@ const t = pick(lang, {
           <p class="role">{t.host}</p>
           <p>{t.uniText}</p>
           <a class="link" href="https://www.uni.lu" target="_blank" rel="noopener">uni.lu</a>
+        </div>
+        <div class="partner">
+          <div class="logo"><img class="logo-alices" src="/images/logo-alices.png" alt="ALICES – Agora luxembourgeoise participative de l’intervention sociale, Université du Luxembourg"></div>
+          <h3>ALICES Living Lab</h3>
+          <p class="role">{t.partner}</p>
+          <p>{t.alicesText}</p>
+          <a class="link" href="https://www.uni.lu/fhse-en/research-groups/institute-for-social-research-and-interventions/alices/" target="_blank" rel="noopener">ALICES (uni.lu)</a>
         </div>
       </div>
     </div>
