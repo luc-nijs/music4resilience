@@ -12,6 +12,7 @@ const t = pick(lang, {
     intro: 'Materials for youth workers who want to use music in their work with young people.',
     items: [
       ['Manual & Workbook', 'The practitioner manual and the accompanying workbook.'],
+      ['Course materials', 'The materials used in the four workshops.'],
       ['Online course', 'Self-paced modules on music, well-being and youth work.'],
       ['Reports', 'Project reports and evaluation results.'],
       ['Literature', 'A list of relevant scientific publications.'],
@@ -22,6 +23,7 @@ const t = pick(lang, {
     intro: 'Des supports pour les professionnel·les de la jeunesse qui souhaitent utiliser la musique dans leur travail avec les jeunes.',
     items: [
       ['Manuel & cahier d’exercices', 'Le manuel pour les praticiens et le cahier d’exercices qui l’accompagne.'],
+      ['Supports de cours', 'Les supports utilisés dans les quatre ateliers.'],
       ['Cours en ligne', 'Des modules à suivre à son rythme sur la musique, le bien-être et le travail de jeunesse.'],
       ['Rapports', 'Rapports du projet et résultats de l’évaluation.'],
       ['Littérature', 'Une liste de publications scientifiques pertinentes.'],
@@ -32,13 +34,14 @@ const t = pick(lang, {
     intro: 'Materialien für Fachkräfte der Jugendarbeit, die Musik in ihrer Arbeit mit jungen Menschen einsetzen möchten.',
     items: [
       ['Handbuch & Arbeitsheft', 'Das Handbuch für die Praxis und das begleitende Arbeitsheft.'],
+      ['Kursmaterialien', 'Die Materialien aus den vier Workshops.'],
       ['Online-Kurs', 'Module im eigenen Tempo zu Musik, Wohlbefinden und Jugendarbeit.'],
       ['Berichte', 'Projektberichte und Evaluationsergebnisse.'],
       ['Literatur', 'Eine Liste relevanter wissenschaftlicher Publikationen.'],
     ],
   },
 });
-const paths = ['/resources/manual-workbook', '/resources/online-course', '/resources/reports', '/resources/literature'];
+const paths = ['/resources/manual-workbook', '/resources/course-materials', '/resources/online-course', '/resources/reports', '/resources/literature'];
 const items = t.items.map(([title, text], i) => ({ title, text, href: href(lang, paths[i]) }));
 ---
 <Base title={t.title} path="/resources" lang={lang}>

@@ -10,9 +10,9 @@ export const pageDescriptions = {
     de: 'Was Music4Resilience macht, warum und wie: vier praxisnahe Workshops, die Fachkräfte der Jugendarbeit in Luxemburg schulen, vulnerable Jugendliche mit Musik zu unterstützen.',
   },
   '/resources': {
-    en: 'Music4Resilience resources for youth workers: the practitioner manual and workbook, a self-paced online course, project reports and scientific literature.',
-    fr: 'Les ressources de Music4Resilience pour les professionnel·les de la jeunesse : le manuel et le cahier d’exercices, un cours en ligne, les rapports du projet et la littérature scientifique.',
-    de: 'Ressourcen von Music4Resilience für Fachkräfte der Jugendarbeit: Handbuch und Arbeitsheft, ein Online-Kurs, Projektberichte und wissenschaftliche Literatur.',
+    en: 'Music4Resilience resources for youth workers: the practitioner manual and workbook, course materials, a self-paced online course, project reports and scientific literature.',
+    fr: 'Les ressources de Music4Resilience pour les professionnel·les de la jeunesse : le manuel et le cahier d’exercices, les supports de cours, un cours en ligne, les rapports du projet et la littérature scientifique.',
+    de: 'Ressourcen von Music4Resilience für Fachkräfte der Jugendarbeit: Handbuch und Arbeitsheft, Kursmaterialien, ein Online-Kurs, Projektberichte und wissenschaftliche Literatur.',
   },
   '/workshops': {
     en: 'The four Music4Resilience workshops for youth workers: inclusive music making, musical care, music technology and disability, and music and movement.',
@@ -23,6 +23,11 @@ export const pageDescriptions = {
     en: 'The Music4Resilience practitioner manual and workbook: guidance and exercises for youth workers who use music with young people.',
     fr: 'Le manuel et le cahier d’exercices de Music4Resilience : repères et exercices pour les professionnel·les de la jeunesse qui utilisent la musique avec les jeunes.',
     de: 'Handbuch und Arbeitsheft von Music4Resilience: Anleitungen und Übungen für Fachkräfte der Jugendarbeit, die mit Jugendlichen musizieren.',
+  },
+  '/resources/course-materials': {
+    en: 'Course materials from the four Music4Resilience workshops for youth workers in Luxembourg.',
+    fr: 'Les supports de cours des quatre ateliers Music4Resilience pour les professionnel·les de la jeunesse au Luxembourg.',
+    de: 'Kursmaterialien aus den vier Music4Resilience-Workshops für Fachkräfte der Jugendarbeit in Luxemburg.',
   },
   '/resources/online-course': {
     en: 'The Music4Resilience online course: six self-paced modules on social and emotional learning, resilience, embodiment, musical care, digital tools and practice.',
