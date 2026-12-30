@@ -145,8 +145,9 @@ p { margin: 0; }
 .partner-grid { grid-template-columns: repeat(3, 1fr); gap: 11px; display: grid; }
 .partner { background: var(--grey); padding: 28px 26px; display: flex; flex-direction: column; }
 .partner.pink { background: var(--peach); }
-.partner .logo { height: 130px; display: flex; align-items: center; margin-bottom: 16px; }
+.partner .logo { height: 70px; display: flex; align-items: center; margin-bottom: 16px; }
 .partner .logo img { max-height: 70px; width: auto; }
+.partner .logo.logo-tall { height: 130px; }
 .partner .logo img.logo-alices { max-height: 130px; mix-blend-mode: multiply; }
 .partner .logo .logo-text { font: 700 22px/1.2 var(--serif); }
 .partner h3 { font: 800 17px/1.35 var(--sans); }
