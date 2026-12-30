@@ -8,19 +8,19 @@ import { pick } from '../i18n.js';
 
 const workshopTexts = [
   {
-    slug: 'workshop-1', num: '1', date: '2027-02-19',
+    slug: 'workshop-1', num: '1', date: '2027-02-19', time: ['13:00', '16:00'],
     en: { title: 'Workshop 1: Inclusive Music Making', topic: 'Planning and problem-solving', body: 'Learn how making music together can build decision-making, organization and problem-solving skills. The session focuses on accessible, inclusive activities and on navigating resources, so that every young person can take part.' },
     fr: { title: 'Atelier 1 : Faire de la musique de manière inclusive', topic: 'Planification et résolution de problèmes', body: 'Découvrez comment faire de la musique ensemble peut développer la prise de décision, l’organisation et la résolution de problèmes. La séance met l’accent sur des activités accessibles et inclusives et sur l’utilisation des ressources, afin que chaque jeune puisse participer.' },
     de: { title: 'Workshop 1: Inklusives Musizieren', topic: 'Planen und Probleme lösen', body: 'Erfahren Sie, wie gemeinsames Musizieren Entscheidungsfähigkeit, Organisation und Problemlösen stärken kann. Im Mittelpunkt stehen zugängliche, inklusive Aktivitäten und der Umgang mit Ressourcen, damit alle jungen Menschen teilnehmen können.' },
   },
   {
-    slug: 'workshop-2', num: '2', date: '2027-03-19',
+    slug: 'workshop-2', num: '2', date: '2027-03-19', time: ['13:00', '16:00'],
     en: { title: 'Workshop 2: Musical Care', topic: 'Communication and self-regulation', body: 'Discover how music can support listening, presenting and assertiveness, and strengthen self-confidence, agency and self-efficacy. You will practise group activities that build communication and self-regulation and learn how to adapt them for the young people you work with.' },
     fr: { title: 'Atelier 2 : Le soin par la musique', topic: 'Communication et autorégulation', body: 'Découvrez comment la musique peut soutenir l’écoute, la prise de parole et l’affirmation de soi, et renforcer la confiance en soi, la capacité d’agir et le sentiment d’efficacité personnelle. Vous pratiquerez des activités de groupe qui développent la communication et l’autorégulation, et apprendrez à les adapter aux jeunes avec qui vous travaillez.' },
     de: { title: 'Workshop 2: Musikalische Fürsorge', topic: 'Kommunikation und Selbstregulation', body: 'Entdecken Sie, wie Musik Zuhören, Präsentieren und Durchsetzungsvermögen unterstützen und Selbstvertrauen, Handlungsfähigkeit und Selbstwirksamkeit stärken kann. Sie üben Gruppenaktivitäten, die Kommunikation und Selbstregulation fördern, und lernen, sie an die jungen Menschen anzupassen, mit denen Sie arbeiten.' },
   },
   {
-    slug: 'workshop-3', num: '3', date: '2027-04-16',
+    slug: 'workshop-3', num: '3', date: '2027-04-16', time: ['9:00', '12:00'],
     tiles: [
       { name: 'Launchpad', image: '/images/tech-launchpad.jpg', width: 447, height: 447, page: '/resources/course-materials/launchpad',
         about: {
@@ -46,7 +46,7 @@ const workshopTexts = [
     de: { title: 'Workshop 3: Musik, Technologie und Behinderung', topic: 'Kreativität und Zusammenarbeit', body: "Berühren, drücken, spielen! Probieren Sie einfach zu bedienende Musiktechnologien wie Launchpad, Dato Duo und Touchme/Playtron von Playtronica aus und entdecken Sie, wie alle damit mitmachen und gemeinsam Musik gestalten können, unabhängig von ihren Fähigkeiten oder ihrer Erfahrung.\n\nMusizieren mit Technologie kann Menschen mit Behinderungen Selbstvertrauen, Erfolgserlebnisse und neue Freundschaften geben (Samuels, 2019). Das sind wichtige Bausteine der Resilienz (Nijs & Nicolaou, 2021).\n\nMusikalische oder technische Erfahrung ist nicht nötig. Sie nehmen einfache Aktivitäten für Ihre eigenen Gruppen mit." },
   },
   {
-    slug: 'workshop-4', num: '4', date: '2027-05-21',
+    slug: 'workshop-4', num: '4', date: '2027-05-21', time: ['9:00', '12:00'],
     en: { title: 'Workshop 4: Music and Movement', topic: 'Emotion awareness, labelling and regulation', body: "Play, move and make music together! With a simple instrument in your hands, you’ll explore how movement shapes music and how music makes you move. There are no steps to learn: you’ll try things out, improvise and find a shared beat as a group.\n\nMaking music in this way can help young people build resilience. They express and regulate their emotions, gain confidence, and feel connected to others (Nijs & Nicolaou, 2021).\n\nNo musical or dance experience is needed. You’ll leave with simple activities to use with your own groups." },
     fr: { title: 'Atelier 4 : Musique et mouvement', topic: 'Prise de conscience, identification et régulation des émotions', body: "Jouez, bougez et faites de la musique ensemble ! Un instrument simple entre les mains, vous explorerez comment le mouvement façonne la musique et comment la musique vous fait bouger. Il n’y a pas de pas à apprendre : vous essaierez, improviserez et trouverez une pulsation commune en groupe.\n\nFaire de la musique de cette manière peut aider les jeunes à développer leur résilience. Ils expriment et régulent leurs émotions, prennent confiance et se sentent en lien avec les autres (Nijs & Nicolaou, 2021).\n\nAucune expérience en musique ou en danse n’est nécessaire. Vous repartirez avec des activités simples à utiliser avec vos propres groupes." },
     de: { title: 'Workshop 4: Musik und Bewegung', topic: 'Emotionen wahrnehmen, benennen und regulieren', body: "Spielen, sich bewegen und gemeinsam Musik machen! Mit einem einfachen Instrument in den Händen erkunden Sie, wie Bewegung die Musik formt und wie Musik Sie in Bewegung bringt. Es gibt keine Schritte zu lernen: Sie probieren aus, improvisieren und finden als Gruppe einen gemeinsamen Beat.\n\nAuf diese Weise Musik zu machen, kann jungen Menschen helfen, Resilienz aufzubauen. Sie drücken ihre Emotionen aus und regulieren sie, gewinnen Selbstvertrauen und fühlen sich mit anderen verbunden (Nijs & Nicolaou, 2021).\n\nMusik- oder Tanzerfahrung ist nicht nötig. Sie nehmen einfache Aktivitäten für Ihre eigenen Gruppen mit." },
@@ -70,8 +70,13 @@ const longDate = (date, lang) => {
   return text[0].toUpperCase() + text.slice(1);
 };
 
-const inLang = (list, lang) => list.map(({ slug, num, date, tiles, ...texts }) => ({
-  slug, num, tiles: tiles?.map((tile) => ({ ...tile, about: pick(lang, tile.about) })), when: date && longDate(date, lang), ...pick(lang, texts),
+// ['13:00', '16:00'] → '13:00–16:00', '13h00–16h00', '13:00–16:00 Uhr'
+const timeRange = (time, lang) => pick(lang, {
+  en: time.join('–'), fr: time.join('–').replaceAll(':', 'h'), de: `${time.join('–')} Uhr`,
+});
+
+const inLang = (list, lang) => list.map(({ slug, num, date, time, tiles, ...texts }) => ({
+  slug, num, tiles: tiles?.map((tile) => ({ ...tile, about: pick(lang, tile.about) })), when: date && `${longDate(date, lang)} · ${timeRange(time, lang)}`, ...pick(lang, texts),
 }));
 export const workshops = (lang = 'en') => inLang(workshopTexts, lang);
 export const courseModules = (lang = 'en') => inLang(moduleTexts, lang);

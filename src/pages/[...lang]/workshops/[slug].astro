@@ -5,14 +5,14 @@ import { workshops } from '../../../data/resources.js';
 import { langPaths, pick } from '../../../i18n.js';
 
 export function getStaticPaths() {
-  // Time and place, shown after each workshop's date.
-  const timePlace = {
-    en: '9:00–12:00 · University of Luxembourg, Belval Campus',
-    fr: '9h00–12h00 · Université du Luxembourg, campus de Belval',
-    de: '9:00–12:00 Uhr · Universität Luxemburg, Campus Belval',
+  // Place, shown after each workshop's date and time.
+  const venue = {
+    en: 'University of Luxembourg, Belval Campus',
+    fr: 'Université du Luxembourg, campus de Belval',
+    de: 'Universität Luxemburg, Campus Belval',
   };
   return langPaths().flatMap(({ params, props: { lang } }) =>
-    workshops(lang).map((item) => ({ params: { ...params, slug: item.slug }, props: { lang, item: { ...item, when: `${item.when} · ${timePlace[lang]}` } } })));
+    workshops(lang).map((item) => ({ params: { ...params, slug: item.slug }, props: { lang, item: { ...item, when: `${item.when} · ${venue[lang]}` } } })));
 }
 const { lang, item } = Astro.props;
 const section = pick(lang, { en: 'Workshops', fr: 'Ateliers', de: 'Workshops' });
