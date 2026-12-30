@@ -28,7 +28,7 @@ const workshopTexts = [
           fr: "Une grille de 64 pads lumineux. Relié à un ordinateur avec un logiciel de musique, chaque pad peut lancer un rythme, une mélodie ou un son.\n\nUne simple pression suffit pour participer, et les lumières colorées montrent ce qui est en train de jouer. Plusieurs personnes peuvent se partager les pads et construire un morceau ensemble.",
           de: "Ein Raster aus 64 leuchtenden Pads. Mit einem Computer und Musiksoftware verbunden, kann jedes Pad einen Rhythmus, eine Melodie oder einen Klang starten.\n\nEin Druck genügt, um mitzumachen, und die farbigen Lichter zeigen, was gerade spielt. Mehrere Personen können sich die Pads teilen und gemeinsam ein Musikstück aufbauen.",
         } },
-      { name: 'Dato Duo', image: '/images/tech-dato-duo.jpg', width: 1000, height: 713,
+      { name: 'Dato Duo', image: '/images/tech-dato-duo.jpg', width: 1000, height: 713, page: '/resources/course-materials/dato-duo',
         about: {
           en: "A synthesizer made for two people, who sit facing each other. One side creates a repeating melody, the other side shapes how it sounds with sliders and buttons.\n\nBoth players change the same music, so they listen and respond to each other. It has a built-in speaker and needs no computer.",
           fr: "Un synthétiseur conçu pour deux personnes, assises face à face. D’un côté, on crée une mélodie qui se répète ; de l’autre, on en façonne le son avec des curseurs et des boutons.\n\nLes deux personnes transforment la même musique : elles s’écoutent et se répondent. L’instrument a un haut-parleur intégré et fonctionne sans ordinateur.",

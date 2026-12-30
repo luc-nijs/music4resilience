@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const title = pick(lang, { en: 'Course materials', fr: 'Supports de cours', de: 'Kursmaterialien' });
 const technologies = pick(lang, { en: 'Technologies', fr: 'Technologies', de: 'Technologien' });
 // Each tile links to its own page, which is not in the menu.
-const tiles = [technology('Launchpad', lang)];
+const tiles = ['Launchpad', 'Dato Duo'].map((name) => technology(name, lang));
 ---
 <Base title={title} path="/resources/course-materials" lang={lang}>
   <section class="resources">

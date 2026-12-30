@@ -1,0 +1,19 @@
+---
+// The Dato Duo page. No literature yet: add it as <p> references inside <TechPage>, as on launchpad.astro.
+import TechPage from '../../../../components/TechPage.astro';
+import { langPaths, pick } from '../../../../i18n.js';
+
+export function getStaticPaths() { return langPaths(); }
+const { lang } = Astro.props;
+const links = [
+  { label: pick(lang, { en: 'Dato website', fr: 'Site web de Dato', de: 'Website von Dato' }), url: 'https://dato.mu/duo' },
+  { label: pick(lang, { en: 'Dato Duo manual (PDF)', fr: 'Manuel du Dato Duo (PDF, en anglais)', de: 'Handbuch zum Dato Duo (PDF, auf Englisch)' }), url: 'https://dato.mu/downloads/Dato%20DUO%20Manual.pdf' },
+  { label: pick(lang, { en: 'Dato support pages', fr: 'Pages d’aide de Dato', de: 'Hilfeseiten von Dato' }), url: 'https://dato.mu/support' },
+];
+const videos = [
+  ['qgyAASXtZj8', 'Dato DUO – the synth for two'],
+  ['qKuG3xwNhKQ', 'Kindergarten jam with the Dato Duo, Meris Polymoon, Meris Ottobit Jr.'],
+  ['uozI5JO_WmY', 'Jamming with Ralf & Floor on Sneeuw & Ruis festival 2016'],
+];
+---
+<TechPage tech="Dato Duo" links={links} videos={videos} lang={lang} />

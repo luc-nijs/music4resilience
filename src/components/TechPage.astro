@@ -1,0 +1,86 @@
+---
+// A technology page under Course materials: photo and description of its Workshop 3 tile,
+// literature (the slot; without it the section is left out), links and videos. Reached from the tile, not from the menu.
+import Base from '../layouts/Base.astro';
+import Crumbs from './Crumbs.astro';
+import { technology } from '../data/resources.js';
+import { href, pick } from '../i18n.js';
+
+interface Props { tech: string; links: { label: string; url: string }[]; videos: [id: string, title: string][]; lang?: string }
+const { tech, links, videos, lang = 'en' } = Astro.props;
+const { name, image, width, height, about, page } = technology(tech, lang);
+const t = pick(lang, {
+  en: { materials: 'Course materials', description: 'Description', literature: 'Some scientific literature', links: 'Some interesting links', videos: 'Interesting videos', video: 'Interesting video', play: 'Play', player: 'Video player', prev: 'Previous video', next: 'Next video', close: 'Close' },
+  fr: { materials: 'Supports de cours', description: 'Description', literature: 'Quelques publications scientifiques', links: 'Quelques liens intéressants', videos: 'Vidéos intéressantes', video: 'Vidéo intéressante', play: 'Lire', player: 'Lecteur vidéo', prev: 'Vidéo précédente', next: 'Vidéo suivante', close: 'Fermer' },
+  de: { materials: 'Kursmaterialien', description: 'Beschreibung', literature: 'Einige wissenschaftliche Publikationen', links: 'Einige interessante Links', videos: 'Interessante Videos', video: 'Interessantes Video', play: 'Abspielen', player: 'Videoplayer', prev: 'Vorheriges Video', next: 'Nächstes Video', close: 'Schließen' },
+});
+---
+<Base title={name} path={page} lang={lang}>
+  <section class="resources">
+    <div class="wrap">
+      <Crumbs lang={lang} trail={[{ label: t.materials, href: href(lang, '/resources/course-materials') }, { label: name }]} />
+      <h2 class="title">{name}</h2>
+      <div class="tech-page">
+        <div>
+          <img class="photo" src={image} alt={name} width={width} height={height} />
+          <h3 class="subtitle">{t.description}</h3>
+          <div class="about">{about.split('\n\n').map((text) => <p>{text}</p>)}</div>
+          {Astro.slots.has('default') && <>
+            <h3 class="subtitle">{t.literature}</h3>
+            <div class="refs">
+              <slot />
+            </div>
+          </>}
+        </div>
+        <div>
+          <h3 class="subtitle">{t.links}</h3>
+          <div class="links">
+            {links.map(({ label, url }) => <p><a href={url} target="_blank" rel="noopener">{label}</a></p>)}
+          </div>
+          <h3 class="subtitle">{videos.length === 1 ? t.video : t.videos}</h3>
+          <div class="videos">
+            {videos.map(([id, title]) => (
+              <button class="yt" type="button" data-yt={id} title={title} aria-label={`${t.play}: ${title}`}>
+                <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dialog class="video-box" aria-label={t.player}>
+    <div class="frame"></div>
+    <div class="bar">
+      <button type="button" data-prev hidden={videos.length < 2} aria-label={t.prev}>‹</button>
+      <p></p>
+      <button type="button" data-next hidden={videos.length < 2} aria-label={t.next}>›</button>
+      <button type="button" data-close aria-label={t.close}>×</button>
+    </div>
+  </dialog>
+</Base>
+<script>
+  // A click on a video opens the player; YouTube's player loads only then.
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-yt]')];
+  const box = document.querySelector<HTMLDialogElement>('.video-box')!;
+  const frame = box.querySelector('.frame')!;
+  let at = 0;
+  const show = (i: number) => {
+    at = (i + buttons.length) % buttons.length;
+    const { title, dataset } = buttons[at];
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+    player.title = title;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.replaceChildren(player);
+    box.querySelector('p')!.textContent = title;
+  };
+  buttons.forEach((b, i) => b.addEventListener('click', () => { show(i); box.showModal(); }));
+  box.querySelector('[data-prev]')!.addEventListener('click', () => show(at - 1));
+  box.querySelector('[data-next]')!.addEventListener('click', () => show(at + 1));
+  box.querySelector('[data-close]')!.addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('close', () => { frame.replaceChildren(); buttons[at].focus(); });
+</script>

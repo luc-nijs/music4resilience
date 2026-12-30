@@ -34,6 +34,11 @@ export const pageDescriptions = {
     fr: 'Le Launchpad dans la musique et le travail de jeunesse : présentation, littérature scientifique, liens utiles et vidéos.',
     de: 'Das Launchpad in Musik und Jugendarbeit: Beschreibung, wissenschaftliche Literatur, nützliche Links und Videos.',
   },
+  '/resources/course-materials/dato-duo': {
+    en: 'The Dato Duo, a synthesizer for two people, in music and youth work: what it is, with useful links and videos.',
+    fr: 'Le Dato Duo, un synthétiseur pour deux personnes, dans la musique et le travail de jeunesse : présentation, liens utiles et vidéos.',
+    de: 'Der Dato Duo, ein Synthesizer für zwei Personen, in Musik und Jugendarbeit: Beschreibung, nützliche Links und Videos.',
+  },
   '/resources/online-course': {
     en: 'The Music4Resilience online course: six self-paced modules on social and emotional learning, resilience, embodiment, musical care, digital tools and practice.',
     fr: 'Le cours en ligne Music4Resilience : six modules à suivre à son rythme sur l’apprentissage socio-émotionnel, la résilience, la corporéité, le soin par la musique, les outils numériques et la pratique.',
