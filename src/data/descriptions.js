@@ -46,7 +46,7 @@ export const pageDescriptions = {
   },
   '/team': {
     en: 'The Music4Resilience team: Potheini Vaiouli and Luc Nijs, Department of Education and Social Work, University of Luxembourg.',
-    fr: 'L’équipe de Music4Resilience : Potheini Vaiouli et Luc Nijs, Département des sciences de l’éducation et du travail social, Université du Luxembourg.',
+    fr: 'L’équipe de Music4Resilience : Potheini Vaiouli et Luc Nijs, Département Sciences de l’éducation et intervention sociale, Université du Luxembourg.',
     de: 'Das Team von Music4Resilience: Potheini Vaiouli und Luc Nijs, Department of Education and Social Work, Universität Luxemburg.',
   },
   '/partners': {
