@@ -1,18 +1,30 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Crumbs from '../../../components/Crumbs.astro';
-import { langPaths, pick, ui } from '../../../i18n.js';
+import { technology } from '../../../data/resources.js';
+import { href, langPaths, pick } from '../../../i18n.js';
 
 export function getStaticPaths() { return langPaths(); }
 const { lang } = Astro.props;
 const title = pick(lang, { en: 'Course materials', fr: 'Supports de cours', de: 'Kursmaterialien' });
+const technologies = pick(lang, { en: 'Technologies', fr: 'Technologies', de: 'Technologien' });
+// Each tile links to its own page, which is not in the menu.
+const tiles = [{ ...technology('Launchpad', lang), path: '/resources/course-materials/launchpad' }];
 ---
 <Base title={title} path="/resources/course-materials" lang={lang}>
   <section class="resources">
     <div class="wrap">
       <Crumbs lang={lang} trail={[{ label: title }]} />
       <h2 class="title">{title}</h2>
-      <p class="intro none">{ui[lang].soon}.</p>
+      <h3 class="subtitle">{technologies}</h3>
+      <div class="tech-tiles">
+        {tiles.map(({ name, image, width, height, path }) => (
+          <a class="tech-tile" href={href(lang, path)}>
+            <img src={image} alt="" width={width} height={height} />
+            <span class="tech-name">{name}</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 </Base>

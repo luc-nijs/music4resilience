@@ -29,6 +29,11 @@ export const pageDescriptions = {
     fr: 'Les supports de cours des quatre ateliers Music4Resilience pour les professionnel·les de la jeunesse au Luxembourg.',
     de: 'Kursmaterialien aus den vier Music4Resilience-Workshops für Fachkräfte der Jugendarbeit in Luxemburg.',
   },
+  '/resources/course-materials/launchpad': {
+    en: 'The Launchpad in music and youth work: what it is, with scientific literature, useful links and videos.',
+    fr: 'Le Launchpad dans la musique et le travail de jeunesse : présentation, littérature scientifique, liens utiles et vidéos.',
+    de: 'Das Launchpad in Musik und Jugendarbeit: Beschreibung, wissenschaftliche Literatur, nützliche Links und Videos.',
+  },
   '/resources/online-course': {
     en: 'The Music4Resilience online course: six self-paced modules on social and emotional learning, resilience, embodiment, musical care, digital tools and practice.',
     fr: 'Le cours en ligne Music4Resilience : six modules à suivre à son rythme sur l’apprentissage socio-émotionnel, la résilience, la corporéité, le soin par la musique, les outils numériques et la pratique.',

@@ -74,3 +74,7 @@ const inLang = (list, lang) => list.map(({ slug, num, date, tiles, ...texts }) =
 }));
 export const workshops = (lang = 'en') => inLang(workshopTexts, lang);
 export const courseModules = (lang = 'en') => inLang(moduleTexts, lang);
+
+// One technology tile (name, photo and about text) from the workshops above, e.g. technology('Launchpad', 'fr').
+export const technology = (name, lang = 'en') =>
+  workshops(lang).flatMap(({ tiles }) => tiles ?? []).find((tile) => tile.name === name);

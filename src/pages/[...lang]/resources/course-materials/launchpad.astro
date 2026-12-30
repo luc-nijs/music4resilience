@@ -1,0 +1,94 @@
+---
+// The Launchpad page, reached from the tile on Course materials (not in the menu).
+// Literature, links and videos are those of https://www.mutechlab.education/launchpad/;
+// the photo and description are those of the tile on the Workshop 3 page.
+import Base from '../../../../layouts/Base.astro';
+import Crumbs from '../../../../components/Crumbs.astro';
+import { technology } from '../../../../data/resources.js';
+import { href, langPaths, pick } from '../../../../i18n.js';
+
+export function getStaticPaths() { return langPaths(); }
+const { lang } = Astro.props;
+const { name, image, width, height, about } = technology('Launchpad', lang);
+const t = pick(lang, {
+  en: { materials: 'Course materials', description: 'Description', literature: 'Some scientific literature', links: 'Some interesting links', videos: 'Interesting videos', site: 'Novation website', start: 'Novation Getting started pages', play: 'Play', player: 'Video player', prev: 'Previous video', next: 'Next video', close: 'Close' },
+  fr: { materials: 'Supports de cours', description: 'Description', literature: 'Quelques publications scientifiques', links: 'Quelques liens intéressants', videos: 'Vidéos intéressantes', site: 'Site web de Novation', start: 'Pages de prise en main de Novation', play: 'Lire', player: 'Lecteur vidéo', prev: 'Vidéo précédente', next: 'Vidéo suivante', close: 'Fermer' },
+  de: { materials: 'Kursmaterialien', description: 'Beschreibung', literature: 'Einige wissenschaftliche Publikationen', links: 'Einige interessante Links', videos: 'Interessante Videos', site: 'Website von Novation', start: 'Novation-Seiten für den Einstieg', play: 'Abspielen', player: 'Videoplayer', prev: 'Vorheriges Video', next: 'Nächstes Video', close: 'Schließen' },
+});
+const videos = [
+  ['A5xXYaSECvI', 'Ableton Launchpad Tutorial - How To Play - Sessions'],
+  ['lKogf09ywGQ', 'Sweet Dreams (Are Made of This) // Launchpad X Cover'],
+  ['wA0IDaOo6jE', 'Launchpad X - Sandunes Performance // Novation'],
+  ['TJHMBipYxA4', 'Ableton Live with DRUMS and GUITAR. Novation Launchpad Mk3 Performance with Drums. Ableton Push 3.'],
+];
+---
+<Base title={name} path="/resources/course-materials/launchpad" lang={lang}>
+  <section class="resources">
+    <div class="wrap">
+      <Crumbs lang={lang} trail={[{ label: t.materials, href: href(lang, '/resources/course-materials') }, { label: name }]} />
+      <h2 class="title">{name}</h2>
+      <div class="tech-page">
+        <div>
+          <img class="photo" src={image} alt={name} width={width} height={height} />
+          <h3 class="subtitle">{t.description}</h3>
+          <div class="about">{about.split('\n\n').map((text) => <p>{text}</p>)}</div>
+          <h3 class="subtitle">{t.literature}</h3>
+          <div class="refs">
+            <p>Arar, R., &amp; Kapur, A. (2013). A history of sequencers: Interfaces for organizing pattern-based music. In <em>Proceedings of the Sound and Music Computing Conference</em>, Stockholm, Sweden. <a href="https://www.mutechlab.education/files/launchpad-arar-kapur-2013.pdf" target="_blank" rel="noopener">PDF</a></p>
+            <p>Band, J., Funk, M., Peters, P. J. F., &amp; Hengeveld, B. J. (2014). Varianish: Jamming with pattern repetition. <em>EAI Endorsed Transactions on Creative Technologies</em>, 1(1), E3-1. <a href="https://eudl.eu/pdf/10.4108/ct.1.1.e3" target="_blank" rel="noopener">https://eudl.eu/pdf/10.4108/ct.1.1.e3</a></p>
+            <p>Kawahara, S., &amp; Cohen, M. (2020). “Pool of Toys”: Multimodal Visual Music Rendering of Sequenced and Real-time Control Events. In <em>SHS Web of Conferences</em> (Vol. 77, p. 04001). EDP Sciences. <a href="https://doi.org/10.1051/shsconf/20207704001" target="_blank" rel="noopener">https://doi.org/10.1051/shsconf/20207704001</a></p>
+          </div>
+        </div>
+        <div>
+          <h3 class="subtitle">{t.links}</h3>
+          <div class="links">
+            <p><a href="https://novationmusic.com/launchpad" target="_blank" rel="noopener">{t.site}</a></p>
+            <p><a href="https://getstarted.novationmusic.com/en" target="_blank" rel="noopener">{t.start}</a></p>
+          </div>
+          <h3 class="subtitle">{t.videos}</h3>
+          <div class="videos">
+            {videos.map(([id, title]) => (
+              <button class="yt" type="button" data-yt={id} title={title} aria-label={`${t.play}: ${title}`}>
+                <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dialog class="video-box" aria-label={t.player}>
+    <div class="frame"></div>
+    <div class="bar">
+      <button type="button" data-prev aria-label={t.prev}>‹</button>
+      <p></p>
+      <button type="button" data-next aria-label={t.next}>›</button>
+      <button type="button" data-close aria-label={t.close}>×</button>
+    </div>
+  </dialog>
+</Base>
+<script>
+  // A click on a video opens the player; YouTube's player loads only then.
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-yt]')];
+  const box = document.querySelector<HTMLDialogElement>('.video-box')!;
+  const frame = box.querySelector('.frame')!;
+  let at = 0;
+  const show = (i: number) => {
+    at = (i + buttons.length) % buttons.length;
+    const { title, dataset } = buttons[at];
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+    player.title = title;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.replaceChildren(player);
+    box.querySelector('p')!.textContent = title;
+  };
+  buttons.forEach((b, i) => b.addEventListener('click', () => { show(i); box.showModal(); }));
+  box.querySelector('[data-prev]')!.addEventListener('click', () => show(at - 1));
+  box.querySelector('[data-next]')!.addEventListener('click', () => show(at + 1));
+  box.querySelector('[data-close]')!.addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('close', () => { frame.replaceChildren(); buttons[at].focus(); });
+</script>

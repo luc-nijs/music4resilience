@@ -202,6 +202,33 @@ a.block:hover .num, a.block:hover .go { color: #fff; }
 .tech-tiles:has([aria-expanded="true"]) .tech-tile[aria-expanded="false"] { margin-bottom: var(--gap); }
 .tech-panel { grid-row: 2; grid-column: 1 / -1; background: #fff; border: var(--line) solid var(--rust); padding: 24px 28px 26px; }
 .tech-panel p + p { margin-top: 12px; }
+/* A tile that links to a page instead of opening a panel. */
+a.tech-tile { text-decoration: none; }
+a.tech-tile .tech-name::after { content: none; }
+.subtitle { font: 700 26px/1.3 var(--serif); margin-top: 30px; }
+.subtitle + .tech-tiles { margin-top: 16px; }
+/* Technology page: text on the left, links and videos on the right */
+.tech-page { grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 20px; display: grid; }
+.tech-page > div { min-width: 0; }
+.tech-page > div > .subtitle:first-child { margin-top: 0; }
+.tech-page p { line-height: 1.7; }
+.tech-page .subtitle + * { margin-top: 12px; }
+.tech-page .about p + p { margin-top: 12px; }
+.tech-page .refs, .tech-page .links { font-size: 15px; }
+.tech-page a { color: var(--rust); }
+.tech-page .photo { width: 240px; margin-bottom: 24px; }
+.videos { grid-template-columns: 1fr 1fr; gap: 11px; display: grid; }
+.yt { aspect-ratio: 16/9; background: var(--dark); border: 0; width: 100%; padding: 0; cursor: pointer; position: relative; overflow: hidden; }
+.yt img { object-fit: cover; width: 100%; height: 100%; }
+.yt::after { content: ""; border: solid transparent; border-width: 11px 0 11px 18px; border-left-color: #fff; filter: drop-shadow(0 0 5px #000000b3); position: absolute; top: 50%; left: 50%; transform: translate(-40%, -50%); }
+.yt:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.video-box { background: none; border: 0; color: #fff; width: min(1060px, 100% - 32px, (100dvh - 130px) * 16 / 9); max-width: none; padding: 0; }
+.video-box::backdrop { background: #1e3446f0; }
+.video-box .frame { aspect-ratio: 16/9; background: #000; }
+.video-box iframe { border: 0; width: 100%; height: 100%; display: block; }
+.video-box .bar { align-items: center; gap: 8px; padding-top: 8px; font-size: 15px; display: flex; }
+.video-box .bar p { flex: 1; min-width: 0; }
+.video-box button { background: none; border: 0; color: #fff; font-size: 26px; line-height: 1; width: 44px; height: 44px; cursor: pointer; }
 /* Reference list: hanging indent, space between entries */
 .refs p { padding-left: 32px; text-indent: -32px; overflow-wrap: anywhere; }
 .refs p + p { margin-top: 18px; }
@@ -211,6 +238,8 @@ a.block:hover .num, a.block:hover .go { color: #fff; }
 
 /* Phone */
 @media (max-width: 760px) {
+  .tech-page { grid-template-columns: 1fr; }
+  .tech-page > div + div > .subtitle:first-child { margin-top: 30px; }
   .tech-tiles { grid-template-columns: 1fr; }
   .tech-tile, .tech-panel { grid-row: auto; }
   .tech-tile, .tech-tiles:has([aria-expanded="true"]) .tech-tile[aria-expanded="false"] { margin-bottom: 11px; }
