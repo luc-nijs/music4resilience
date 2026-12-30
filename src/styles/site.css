@@ -147,6 +147,7 @@ p { margin: 0; }
 .partner.pink { background: var(--peach); }
 .partner .logo { height: 70px; display: flex; align-items: center; margin-bottom: 16px; }
 .partner .logo img { max-height: 70px; width: auto; }
+.partner .logo img.logo-losch { max-width: 100%; height: auto; mix-blend-mode: multiply; }
 .partner .logo.logo-tall { height: 130px; }
 .partner .logo img.logo-alices { max-height: 130px; mix-blend-mode: multiply; }
 .partner .logo .logo-text { font: 700 22px/1.2 var(--serif); }
