@@ -6,21 +6,21 @@ export function getStaticPaths() { return langPaths(); }
 const { lang } = Astro.props;
 const t = pick(lang, {
   en: {
-    title: 'Partners', funding: 'Funding',
+    title: 'Partners', funding: 'Partners and funding',
     funder: 'Funder', host: 'Host institution',
     losch: 'Music4Resilience is supported by the André Losch Fondation (2026–2027).',
     uni: 'University of Luxembourg', uniText: 'Department of Education and Social Work, Belval Campus.',
     partner: 'Partner', alicesText: 'A space for collaboration between the University and Luxembourg’s social sector.',
   },
   fr: {
-    title: 'Partenaires', funding: 'Financement',
+    title: 'Partenaires', funding: 'Partenaires et financement',
     funder: 'Bailleur de fonds', host: 'Institution d’accueil',
     losch: 'Music4Resilience est soutenu par l’André Losch Fondation (2026–2027).',
     uni: 'Université du Luxembourg', uniText: 'Département des sciences de l’éducation et du travail social, Campus Belval.',
     partner: 'Partenaire', alicesText: 'Un espace de collaboration entre l’Université et le secteur social luxembourgeois.',
   },
   de: {
-    title: 'Partner', funding: 'Förderung',
+    title: 'Partner', funding: 'Partner und Förderung',
     funder: 'Förderer', host: 'Trägerinstitution',
     losch: 'Music4Resilience wird von der André Losch Fondation gefördert (2026–2027).',
     uni: 'Universität Luxemburg', uniText: 'Department of Education and Social Work, Campus Belval.',
